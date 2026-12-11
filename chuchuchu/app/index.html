@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="chuchuchu: an animated beat and a wallet challenge">
+<meta name="theme-color" content="#ffb3c9">
+<title>chuchuchu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@400;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="beat.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div class="lb top">
+  <div id="sec">♡ READY</div>
+  <div class="ttl" id="now">♪ Chu♡Chu♡Chu · ガネメ feat. TaSk</div>
+  <a class="wallet-link" href="wallet.html">OPEN WALLET <span aria-hidden="true">↗</span></a>
+  <div id="tc">00:00:00</div>
+</div>
+<div class="lb bot">
+  <button id="pp" title="Play / pause (Space)">▶</button>
+  <div class="prog"><i id="pg"></i></div>
+  <span id="bpm" class="hide-sm">170 BPM</span>
+  <button id="tap" title="Tap on the beat to sync the bounce (T key)">TAP</button>
+  <span class="hide-sm" title="If the animation is late, press + (or ]). If it's early, press − (or [)."><button id="nl">−</button> SYNC <button id="nr">+</button></span>
+  <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" title="Volume" class="hide-sm">
+  <label class="hide-sm" title="Turns off flashes and glitch effects"><input id="calm" type="checkbox">Calm</label>
+  <button id="fs" title="Fullscreen">⛶</button>
+</div>
+
+<div id="mon"><div id="yt"></div></div>
+<div id="hint" class="hide"></div>
+
+<div id="start">
+  <div>
+    <h1>CHU♡<br>CHU♡CHU</h1>
+    <div class="box">
+      <p>Play the beat, then open your wallet. Peri has a request waiting for you.</p>
+      <div class="row">
+        <a class="wallet-link wallet-link-large" href="wallet.html">OPEN WALLET ↗</a>
+        <button id="go" type="button" disabled>LOADING SONG…</button>
+      </div>
+      <small>SONG STREAMS FROM YOUTUBE · SPACE PAUSES · <a class="song-source" href="https://www.youtube.com/watch?v=hJ78i-6uwGM" target="_blank" rel="noopener noreferrer">OPEN THE SONG ON YOUTUBE ↗</a></small>
+    </div>
+  </div>
+</div>
+
+<script src="beat.js" defer></script>
+</body>
+</html>

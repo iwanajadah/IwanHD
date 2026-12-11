@@ -1,0 +1,65 @@
+{
+ "alat": "kentongan v2",
+ "P": {
+  "p": "0xa065aa27259a4c691874cdc0976110fa9882f3ff1d1b1e11600d5984fe181503cc9c3301ad941a97b59585c760b0c16185fd0dcf204891a88b203dd60d9ebd5c7e6d8eb4b506bc64eb7747b2681d01fde4ff0e07c57c15831cfc92be00d0199d319e3f4bdfaf7a60925dd1e7b722217c0f16aa5fcc09b0c6af2866a9972e7ccd",
+  "q": "0xe831391c39430e55457d2ab2ea7aec8d07181c56f16b92a1ef05efdb75d87dd7",
+  "g": "0xc868adf27493d31ae05490e7bf9132606656f455acf92f6e4978311f7923c67b722b4ea75b52eb453d70a46f15e2c9549d5345bfd57fed91eee69f76f0d72ed91f0b5416c8e3d8174a2bf3704453591beb42a9b57c2c3f502cc4865fcd9d0f13b4cd3741960e4a04c4ecf05f0c26733663ec411a5a02a06cec48674f395d3a7"
+ },
+ "y": "0x631bc48d861ca303899f20fc2da7c2bde4aed1f4f01a31a657f08d761178a241c35589f966abf41a6b59df3a98accf0f4b60d532b8987ce29e9245c6b5d8eaf973cf2d825c65b0beac89f14ded341fedc69430afbedfc5a933ebbcc9cfe8da464a7817eee1fb3ae99f29df7129f30c8a5334eb19a1cefe3170b441436464fb80",
+ "entri": [
+  {
+   "no": 1,
+   "teks": "Sen 21:05 Pak Darto keliling blok A, aman",
+   "r": "0x336a8199378b309dbcfdd80068a933ac23f9eb62cda2a9b6a3e15e07295a9e7b",
+   "s": "0x5853267e0b655506284afef08486d1b2c8ff1a965317eb1e1aaa04ca8878f47d"
+  },
+  {
+   "no": 2,
+   "teks": "Sen 23:40 gerbang belakang masih digembok, aman",
+   "r": "0xd1f5927046aa3857c25294ee9711e28f051c07a3ea92d076d41a2edbd8451368",
+   "s": "0xef4427fc664db1b1dd7f17265d50890df0420ba807ab3453dfdfe685987975f"
+  },
+  {
+   "no": 3,
+   "teks": "Sel 22:10 ada motor asing parkir depan rumah no 14, dicatat plat, pergi 22:35",
+   "r": "0xcbf2c5c0f027e2e194325681eeeaf52a50cb9c198b257a28937b34f38f61dc6f",
+   "s": "0xac75bf083da6338161cf4d7e90030a2c3772cdfc81729903852d4578decbed9"
+  },
+  {
+   "no": 4,
+   "teks": "Sel 01:15 Pak Darto ganti shift sama Mas Anto",
+   "r": "0x408eec50a0a1f71f84c3ceff890246e8d0e9e7aca25e6ee7014d9b23e9518213",
+   "s": "0x5972c9b6827412edb46bce3cbe622603144722f0e3df1685c4707ef7298a1e9e"
+  },
+  {
+   "no": 5,
+   "teks": "Rab 21:30 listrik padam blok B 15 menit, kentongan dibunyikan",
+   "r": "0xbd8da9f893d47577ee720914fccfc3b261514158845574dea57ffc4cb0c2fac6",
+   "s": "0xde953b882ce47c6eeade8f4d4456cf35db335249516d950d072460eb321b6836"
+  },
+  {
+   "no": 6,
+   "teks": "Rab 23:55 anak-anak main kartu di pos, dibubarkan",
+   "r": "0x79f94a8b79a509d03a9bcc75cd2610e435d6bc5cf8ac5f5158bedec78e6fa2d8",
+   "s": "0x21b36e007b933e9af4d80a537975c2cbf639851917d217a146845545424d7864"
+  },
+  {
+   "no": 7,
+   "teks": "Kam 22:00 keliling lengkap, kucing Bu Siti ketemu",
+   "r": "0xb95c88790dc92c3c2fde7aba377cda96c5974002830f27140996080f4b57e76",
+   "s": "0x4ba82a2308e69df669b0da60e8332dac28d37999b289c6c09f61eac433609212"
+  },
+  {
+   "no": 8,
+   "teks": "Kam 02:20 lampu jalan gang 3 mati, laporan ke RT",
+   "r": "0x6154bdbf47a269d4c4b33a6b5760cebc33f8a841eeaee8b47202b19fe2f3ef4c",
+   "s": "0x120012e534787ff85f488d43d859e6056ba946e700ce62ade520c5ce3d5d7612"
+  },
+  {
+   "no": 9,
+   "teks": "Jum 21:45 hujan deras, keliling dipersingkat",
+   "r": "0x95d5dd8623ebd83ea92392b25d68c564f21de57b7cbc169c668295ee2e308aea",
+   "s": "0x138b21d26497ab2ca16bd7bf558ae47d21db9a380cc010d6a20bff55bfd42871"
+  }
+ ]
+}

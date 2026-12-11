@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NusaUMKM - Platform Digital Kuliner Lokal | UAS Pendidikan Kewarganegaraan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar untuk estetika mobile-app container */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .animate-pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #059669;
+            animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-200 text-slate-800 antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- Wrapper Desktop: Menampilkan frame mobile-app yang elegan di layar lebar & full-width di HP -->
+    <div class="min-h-screen flex flex-col items-center justify-center sm:py-6">
+        
+        <!-- Banner Info Presentasi UAS (Hanya muncul di Desktop agar dosen/penguji langsung paham konteksnya) -->
+        <div class="hidden md:flex items-center justify-between w-full max-w-[460px] mb-3 px-4 py-2.5 bg-emerald-900 text-white rounded-2xl shadow-md text-xs">
+            <div class="flex items-center gap-2">
+                <span class="bg-amber-500 text-emerald-950 font-bold px-2 py-0.5 rounded-md">UAS PKn</span>
+                <span class="font-medium text-emerald-100">Prototype Ekonomi Kerakyatan UMKM</span>
+            </div>
+            <span class="text-emerald-300 font-semibold">v1.0 Interaktif</span>
+        </div>
+
+        <!-- Mobile App Main Container -->
+        <div id="app-container" class="w-full max-w-[460px] bg-slate-50 min-h-screen sm:min-h-[840px] sm:h-[840px] sm:rounded-[2.25rem] sm:shadow-2xl sm:border-[6px] sm:border-slate-800 flex flex-col relative overflow-hidden">
+            
+            <!-- Top App Header -->
+            <header class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-emerald-600 text-white px-5 pt-5 pb-4 rounded-b-3xl shadow-md z-20 shrink-0">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 bg-amber-400 text-emerald-950 rounded-2xl flex items-center justify-center shadow-inner font-display font-extrabold text-xl">
+                            N
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <h1 class="font-display font-extrabold text-lg tracking-tight leading-none">Nusantara UMKM</h1>
+                                <span class="text-[10px] bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded-full font-semibold text-amber-200">Kuliner Lokal</span>
+                            </div>
+                            <p class="text-[11px] text-emerald-100 mt-1 leading-tight">Aplikasi Untuk Membantu Ekonomi & Digitalisasi UMKM Masyarakat</p>
+                        </div>
+                    </div>
+                    <!-- Tombol Pintas Keranjang -->
+                    <button onclick="switchMainTab('transaksi', 'kasir')" class="relative p-2.5 bg-white/15 hover:bg-white/25 rounded-2xl transition active:scale-95" title="Lihat Keranjang Transaksi">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-white"></i>
+                        <span id="header-cart-badge" class="hidden absolute -top-1 -right-1 bg-amber-500 text-emerald-950 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+                </div>
+
+                <!-- Bar Cabang Aktif Terpilih -->
+                <div onclick="switchMainTab('cabang')" class="mt-2.5 bg-emerald-950/35 hover:bg-emerald-950/50 transition cursor-pointer px-3.5 py-2 rounded-xl flex items-center justify-between text-xs border border-white/10">
+                    <div class="flex items-center gap-2 truncate">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+                        <span class="text-emerald-100">Gerai Aktif:</span>
+                        <span id="active-branch-label" class="font-semibold text-white truncate">Cabang Ciputat (Area Kampus)</span>
+                    </div>
+                    <span class="text-[10px] text-amber-300 font-semibold shrink-0 ml-2 underline">Ganti</span>
+                </div>
+            </header>
+
+            <!-- Toast Notification Container (Menggantikan alert) -->
+            <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[400px] pointer-events-none flex flex-col gap-2"></div>
+
+            <!-- Main Scrollable Content Area -->
+            <main id="main-content" class="flex-1 overflow-y-auto px-4 pt-4 pb-24 space-y-5">
+                
+                <!-- ========================================== -->
+                <!-- FITUR 1: DAFTAR MENU & TRANSPARANSI BAHAN  -->
+                <!-- ========================================== -->
+                <section id="section-menu" class="space-y-4">
+                    <!-- Banner Nilai Ekonomi PKn -->
+                    <div class="bg-gradient-to-r from-amber-500 to-amber-600 rounded-2xl p-3.5 text-white shadow-sm flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-md">100% Bahan Petani Lokal</span>
+                            <h2 class="font-display font-bold text-sm leading-snug">Beli Produk UMKM, Kuatkan Ekonomi Bangsa</h2>
+                            <p class="text-[11px] text-amber-50 leading-tight">Cek transparansi asal bahan baku di setiap menu kami.</p>
+                        </div>
+                        <button onclick="openAddMenuModal()" class="shrink-0 bg-white text-amber-700 hover:bg-amber-50 font-bold text-xs px-3 py-2.5 rounded-xl shadow flex items-center gap-1 transition active:scale-95">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Tambah Menu</span>
+                        </button>
+                    </div>
+
+                    <!-- Search & Filter Kategori -->
+                    <div class="space-y-2.5">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="menu-search" oninput="renderMenuList()" placeholder="Cari kuliner lokal atau bahan baku..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm">
+                        </div>
+
+                        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+                            <button onclick="setCategoryFilter('Semua')" data-cat="Semua" class="cat-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm shrink-0 transition">Semua Menu</button>
+                            <button onclick="setCategoryFilter('Makanan Berat')" data-cat="Makanan Berat" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 shrink-0 transition">Makanan Berat</button>
+                            <button onclick="setCategoryFilter('Camilan')" data-cat="Camilan" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 shrink-0 transition">Camilan</button>
+                            <button onclick="setCategoryFilter('Minuman')" data-cat="Minuman" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 shrink-0 transition">Minuman</button>
+                        </div>
+                    </div>
+
+                    <!-- Grid Daftar Menu -->
+                    <div id="menu-grid" class="grid grid-cols-1 gap-3.5">
+                        <!-- Kartu menu di-render lewat JavaScript -->
+                    </div>
+                </section>
+                
+                <!--Fitur Lokasi dan Daftar Menu-->
+                <section id="section-cabang" class="hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="font-display font-bold text-base text-slate-800">Lokasi Cabang UMKM</h2>
+                            <p class="text-xs text-slate-500">Pilih gerai terdekat</p>
+                        </div>
+                        <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Gerai AKtif</span>
+                    </div>
+
+                    <!-- Preview Peta Visual Interaktif Sederhana -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div id="interactive-map-preview" class="relative h-44 bg-emerald-50 overflow-hidden p-4 flex flex-col justify-between">
+                            <!-- Grid Jalan Visual SVG -->
+                            <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                                        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#10b981" stroke-width="0.8"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#grid)" />
+                                <!-- Ilustrasi Sungai & Jalan Utama -->
+                                <path d="M -10 120 Q 120 90, 240 130 T 480 100" fill="none" stroke="#38bdf8" stroke-width="8" opacity="0.5"/>
+                                <path d="M 40 0 L 180 180 M 0 70 L 460 55 M 290 0 L 230 180" fill="none" stroke="#cbd5e1" stroke-width="6"/>
+                                <path d="M 40 0 L 180 180 M 0 70 L 460 55 M 290 0 L 230 180" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6,4"/>
+                            </svg>
+
+                            <!-- Pin Lokasi Cabang di Peta -->
+                            <div id="map-pins-container" class="relative w-full h-full z-10">
+                                <!-- Pin dirender dinamis via JS -->
+                            </div>
+
+                            <!-- Info Overlay Bawah Peta -->
+                            <div class="relative z-10 bg-white/95 backdrop-blur-sm px-3 py-2 rounded-xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                                <div class="truncate pr-2">
+                                    <p class="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">Titik Lokasi Terpilih</p>
+                                    <p id="map-selected-name" class="text-xs font-bold text-slate-800 truncate">Cabang Ciputat (Area Kampus)</p>
+                                </div>
+                                <button onclick="simulateRoute()" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition active:scale-95">
+                                    <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                                    <span>Lihat Rute</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Kartu Cabang -->
+                    <div id="branch-list" class="space-y-3">
+                        <!-- Kartu cabang di-render lewat JavaScript -->
+                    </div>
+                </section>
+
+               <!-- Fitur Transaksi -->
+                <section id="section-transaksi" class="hidden space-y-4">
+                    
+                    <!-- Sub-Navigasi Fitur 3 -->
+                    <div class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-3 gap-1">
+                        <button onclick="switchSubTab('kupon')" id="subtab-btn-kupon" class="subtab-btn py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 text-slate-600">
+                            <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                            <span>Kupon</span>
+                        </button>
+                        <button onclick="switchSubTab('kasir')" id="subtab-btn-kasir" class="subtab-btn py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 bg-white text-emerald-700 shadow-sm">
+                            <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+                            <span>Transaksi</span>
+                        </button>
+                        <button onclick="switchSubTab('cs')" id="subtab-btn-cs" class="subtab-btn py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 text-slate-600">
+                            <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
+                            <span>Layanan CS</span>
+                        </button>
+                    </div>
+
+                    <!-- SUB-FITUR 3A: KUPON DISKON EKONOMI KERAKYATAN -->
+                    <div id="subview-kupon" class="hidden space-y-3">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                            <h3 class="font-display font-bold text-sm text-emerald-900">Voucher Subsidi & Promo UMKM</h3>
+                            <p class="text-xs text-emerald-700 mt-0.5">Klaim voucher berikut untuk mendapatkan potongan harga langsung pada transaksi Anda.</p>
+                        </div>
+
+                        <div id="voucher-list" class="space-y-3">
+                            <!-- Voucher dirender via JS -->
+                        </div>
+                    </div>
+
+                    <!-- SUB-FITUR 3B: TRANSAKSI KASIR DIGITAL & RIWAYAT -->
+                    <div id="subview-kasir" class="space-y-4">
+                        <!-- Toggle Keranjang Aktif vs Riwayat Transaksi -->
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <div class="flex gap-3">
+                                <button onclick="toggleTransactionView('cart')" id="tx-view-cart-btn" class="text-xs font-bold text-emerald-700 border-b-2 border-emerald-600 pb-1">Keranjang Pesanan</button>
+                                <button onclick="toggleTransactionView('history')" id="tx-view-history-btn" class="text-xs font-semibold text-slate-500 pb-1 flex items-center gap-1">
+                                    <span>Riwayat</span>
+                                    <span id="history-count-badge" class="bg-slate-200 text-slate-700 text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+                                </button>
+                            </div>
+                            <button onclick="switchMainTab('menu')" class="text-xs font-semibold text-amber-600 hover:underline">+ Tambah Menu</button>
+                        </div>
+
+                        <!-- Tampilan Keranjang Belanja -->
+                        <div id="tx-cart-container" class="space-y-4">
+                            <!-- Item Keranjang -->
+                            <div id="cart-items-list" class="space-y-2.5">
+                                <!-- Item dirender via JS -->
+                            </div>
+
+                            <!-- Input / Status Kupon Diskon -->
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                        <i data-lucide="tag" class="w-3.5 h-3.5 text-amber-500"></i>
+                                        Kode Kupon Promo
+                                    </span>
+                                    <button onclick="switchSubTab('kupon')" class="text-[11px] font-semibold text-emerald-600 hover:underline">Lihat Daftar Kupon</button>
+                                </div>
+                                <div class="flex gap-2">
+                                    <input type="text" id="coupon-input" placeholder="Contoh: BANGGAUMKM" class="flex-1 uppercase px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <button onclick="applyCouponFromInput()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Pakai</button>
+                                </div>
+                                <div id="applied-coupon-banner" class="hidden bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl flex items-center justify-between text-xs">
+                                    <span class="text-emerald-800 font-semibold flex items-center gap-1.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                                        <span id="applied-coupon-text">Kupon BANGGAUMKM aktif</span>
+                                    </span>
+                                    <button onclick="removeCoupon()" class="text-red-500 font-bold text-[11px] hover:underline">Hapus</button>
+                                </div>
+                            </div>
+
+                            <!-- Pilihan Metode Pembayaran -->
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+                                <p class="text-xs font-bold text-slate-700">Metode Pembayaran Digital & Tunai</p>
+                                <div class="grid grid-cols-3 gap-2" id="payment-methods">
+                                    <button onclick="selectPaymentMethod('QRIS UMKM')" data-method="QRIS UMKM" class="pay-method-btn active p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 text-center transition">
+                                        <i data-lucide="qr-code" class="w-5 h-5 mx-auto text-emerald-700 mb-1"></i>
+                                        <span class="block text-[11px] font-bold text-emerald-900">QRIS UMKM</span>
+                                    </button>
+                                    <button onclick="selectPaymentMethod('Tunai di Kasir')" data-method="Tunai di Kasir" class="pay-method-btn p-2.5 rounded-xl border border-slate-200 bg-white text-center hover:bg-slate-50 transition">
+                                        <i data-lucide="banknote" class="w-5 h-5 mx-auto text-slate-600 mb-1"></i>
+                                        <span class="block text-[11px] font-semibold text-slate-700">Tunai Kasir</span>
+                                    </button>
+                                    <button onclick="selectPaymentMethod('Transfer Bank')" data-method="Transfer Bank" class="pay-method-btn p-2.5 rounded-xl border border-slate-200 bg-white text-center hover:bg-slate-50 transition">
+                                        <i data-lucide="landmark" class="w-5 h-5 mx-auto text-slate-600 mb-1"></i>
+                                        <span class="block text-[11px] font-semibold text-slate-700">Transfer</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Rincian Pembayaran & Tombol Checkout -->
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+                                <div class="flex justify-between text-xs text-slate-600">
+                                    <span>Subtotal Pesanan</span>
+                                    <span id="summary-subtotal" class="font-semibold">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-emerald-600">
+                                    <span>Potongan Kupon Diskon</span>
+                                    <span id="summary-discount" class="font-semibold">- Rp 0</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-slate-600">
+                                    <span>Biaya Layanan Aplikasi (Subsidi)</span>
+                                    <span class="font-semibold text-emerald-600">Gratis (Rp 0)</span>
+                                </div>
+                                <div class="border-t border-dashed border-slate-200 pt-2.5 flex justify-between items-center">
+                                    <span class="text-xs font-bold text-slate-800">Total Pembayaran</span>
+                                    <span id="summary-total" class="font-display font-extrabold text-lg text-emerald-700">Rp 0</span>
+                                </div>
+
+                                <button onclick="processCheckout()" id="checkout-btn" class="w-full mt-2 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-bold text-xs py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-98">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                    <span>Proses Transaksi Sekarang</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tampilan Riwayat Transaksi -->
+                        <div id="tx-history-container" class="hidden space-y-3">
+                            <!-- Riwayat dirender via JS -->
+                        </div>
+                    </div>
+
+                    <!-- SUB-FITUR 3C: CUSTOMER SERVICE & DUKUNGAN MITRA -->
+                    <div id="subview-cs" class="hidden space-y-4">
+                        <!-- Simulasi Live Chat CS UMKM -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                            <div class="bg-emerald-700 text-white px-4 py-3 flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="relative">
+                                        <div class="w-8 h-8 rounded-full bg-amber-400 text-emerald-950 font-bold flex items-center justify-center text-xs">CS</div>
+                                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-400 border-2 border-emerald-700 rounded-full"></span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-bold">Asisten Digital NusaUMKM</h4>
+                                        <p class="text-[10px] text-emerald-200">Online • Respon Cepat Pedagang & Pembeli</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-md">Live Simulasi</span>
+                            </div>
+
+                            <!-- Area Pesan Chat -->
+                            <div id="chat-messages" class="p-3.5 h-52 overflow-y-auto space-y-2.5 bg-slate-50 text-xs">
+                                <div class="flex items-start gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">CS</div>
+                                    <div class="bg-white border border-slate-200 p-2.5 rounded-2xl rounded-tl-none shadow-sm text-slate-700 max-w-[82%]">
+                                        Halo! Selamat datang di Layanan Pelanggan & Mitra <strong>NusaUMKM</strong>. Ada yang bisa kami bantu seputar pesanan, kupon diskon, atau kemitraan pedagang?
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pertanyaan Cepat (Quick Replies) -->
+                            <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto no-scrollbar">
+                                <button onclick="sendQuickChat('Cara pakai kupon diskon?')" class="shrink-0 text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium px-2.5 py-1 rounded-full border border-emerald-200 transition">Cara pakai kupon?</button>
+                                <button onclick="sendQuickChat('Apakah bahan baku halal & lokal?')" class="shrink-0 text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium px-2.5 py-1 rounded-full border border-emerald-200 transition">Asal bahan baku?</button>
+                                <button onclick="sendQuickChat('Cara daftar mitra pedagang UMKM?')" class="shrink-0 text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium px-2.5 py-1 rounded-full border border-emerald-200 transition">Daftar mitra UMKM?</button>
+                            </div>
+
+                            <!-- Input Chat -->
+                            <form onsubmit="handleChatSubmit(event)" class="p-2.5 bg-white border-t border-slate-200 flex gap-2">
+                                <input type="text" id="chat-input" placeholder="Ketik pertanyaan Anda di sini..." class="flex-1 px-3 py-2 bg-slate-100 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white p-2 rounded-xl transition">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- FAQ Interaktif (Accordion) -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+                            <h4 class="font-display font-bold text-xs text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-amber-500"></i>
+                                Pertanyaan Umum (FAQ)
+                            </h4>
+                            <div class="divide-y divide-slate-100 text-xs" id="faq-accordion">
+                                <div class="py-2">
+                                    <button onclick="toggleFaq(0)" class="w-full flex items-center justify-between text-left font-semibold text-slate-700 hover:text-emerald-700">
+                                        <span>Bagaimana NusaUMKM mendukung ekonomi kerakyatan?</span>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="faq-icon-0"></i>
+                                    </button>
+                                    <p id="faq-body-0" class="hidden mt-1.5 text-slate-500 leading-relaxed">
+                                        NusaUMKM menghubungkan langsung pedagang kuliner mikro dengan pembeli tanpa potongan komisi besar, serta mewajibkan transparansi bahan baku dari petani/pemasok lokal.
+                                    </p>
+                                </div>
+                                <div class="py-2">
+                                    <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between text-left font-semibold text-slate-700 hover:text-emerald-700">
+                                        <span>Apakah pembayaran QRIS langsung masuk ke pedagang?</span>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="faq-icon-1"></i>
+                                    </button>
+                                    <p id="faq-body-1" class="hidden mt-1.5 text-slate-500 leading-relaxed">
+                                        Ya, setiap transaksi QRIS UMKM terhubung langsung ke rekening pelaku usaha mikro pada masing-masing cabang gerai.
+                                    </p>
+                                </div>
+                                <div class="py-2">
+                                    <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between text-left font-semibold text-slate-700 hover:text-emerald-700">
+                                        <span>Apakah kupon diskon bisa digabung?</span>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform" id="faq-icon-2"></i>
+                                    </button>
+                                    <p id="faq-body-2" class="hidden mt-1.5 text-slate-500 leading-relaxed">
+                                        Setiap transaksi dapat menggunakan 1 kode promo terbaik agar subsidi kupon merata untuk seluruh pelanggan UMKM.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Pengaduan / Masukan Pelanggan -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+                            <h4 class="font-display font-bold text-xs text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="message-square-plus" class="w-4 h-4 text-emerald-600"></i>
+                                Kirim Masukan atau Pengaduan Layanan
+                            </h4>
+                            <form onsubmit="submitFeedbackForm(event)" class="space-y-2.5 text-xs">
+                                <input type="text" id="fb-name" required placeholder="Nama Lengkap Anda" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <select id="fb-topic" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <option value="Saran Pengembangan UMKM">Saran Pengembangan UMKM</option>
+                                    <option value="Kendala Transaksi / Kupon">Kendala Transaksi / Kupon</option>
+                                    <option value="Pengajuan Mitra Pedagang Baru">Pengajuan Mitra Pedagang Baru</option>
+                                </select>
+                                <textarea id="fb-message" rows="2" required placeholder="Tuliskan pesan, kritik membangun, atau laporan..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl shadow-sm transition">
+                                    Kirim Aspirasi / Laporan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+
+            <!-- Bottom Navigation Bar (3 Fitur Utama) -->
+            <nav class="absolute bottom-0 inset-x-0 bg-white border-t border-slate-200 px-3 py-2 flex items-center justify-around z-30 shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
+                <button onclick="switchMainTab('menu')" id="nav-btn-menu" class="nav-btn flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl text-emerald-700 bg-emerald-50 font-bold transition">
+                    <i data-lucide="utensils" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[11px]">Daftar Menu</span>
+                </button>
+                <button onclick="switchMainTab('cabang')" id="nav-btn-cabang" class="nav-btn flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl text-slate-500 hover:text-emerald-700 font-medium transition">
+                    <i data-lucide="store" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[11px]">Lokasi Cabang</span>
+                </button>
+                <button onclick="switchMainTab('transaksi')" id="nav-btn-transaksi" class="nav-btn relative flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl text-slate-500 hover:text-emerald-700 font-medium transition">
+                    <i data-lucide="wallet-cards" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[11px]">Kupon & Kasir</span>
+                    <span id="nav-cart-dot" class="hidden absolute top-1.5 right-4 w-2 h-2 bg-amber-500 rounded-full"></span>
+                </button>
+            </nav>
+
+            <!-- ========================================================= -->
+            <!-- MODAL 1: DETAIL MENU & TRANSPARANSI BAHAN LOKAL           -->
+            <!-- ========================================================= -->
+            <div id="modal-detail-menu" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+                <div class="bg-white w-full max-h-[88%] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl animate-fade-in">
+                    <!-- Header Visual Modal -->
+                    <div id="modal-menu-banner" class="h-36 bg-gradient-to-br from-emerald-600 to-amber-500 relative flex items-center justify-center p-4">
+                        <span id="modal-menu-emoji" class="text-6xl drop-shadow-md">🍛</span>
+                        <button onclick="closeDetailModal()" class="absolute top-3.5 right-3.5 w-8 h-8 bg-black/30 hover:bg-black/50 text-white rounded-full flex items-center justify-center transition">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                        <span id="modal-menu-category" class="absolute bottom-3 left-4 bg-white/95 text-emerald-800 text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm">Makanan Berat</span>
+                    </div>
+
+                    <!-- Konten Detail -->
+                    <div class="p-5 overflow-y-auto space-y-4 flex-1">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 id="modal-menu-title" class="font-display font-extrabold text-lg text-slate-800 leading-tight">Nama Makanan</h3>
+                                <p id="modal-menu-merchant" class="text-xs text-emerald-700 font-semibold mt-0.5">Mitra: Dapur Ibu Siti</p>
+                            </div>
+                            <span id="modal-menu-price" class="font-display font-extrabold text-base text-amber-600 bg-amber-50 px-3 py-1 rounded-xl border border-amber-200 shrink-0">Rp 25.000</span>
+                        </div>
+
+                        <p id="modal-menu-desc" class="text-xs text-slate-600 leading-relaxed">Deskripsi lengkap makanan...</p>
+
+                        <!-- Tabel Transparansi Bahan Baku & Pemasok Lokal -->
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2.5">
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="sprout" class="w-4 h-4 text-emerald-700"></i>
+                                <h4 class="font-display font-bold text-xs text-emerald-900">Komposisi Bahan & Rantai Pasok Lokal</h4>
+                            </div>
+                            <ul id="modal-menu-ingredients" class="space-y-2 text-xs">
+                                <!-- List bahan baku dirender via JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Footer Modal Tombol Beli -->
+                    <div class="p-4 bg-slate-50 border-t border-slate-200 flex gap-2.5">
+                        <button onclick="closeDetailModal()" class="px-4 py-3 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">Tutup</button>
+                        <button id="modal-add-to-cart-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-1.5 transition active:scale-98">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span>+ Tambah ke Transaksi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- MODAL 2: SIMULASI TAMBAH MENU BARU OLEH PEDAGANG UMKM      -->
+            <!-- ========================================================= -->
+            <div id="modal-add-menu" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+                <div class="bg-white w-full max-h-[90%] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl">
+                    <div class="px-5 py-4 bg-emerald-800 text-white flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-sm">Simulasi Input Produk UMKM</h3>
+                            <p class="text-[11px] text-emerald-200">Demonstrasi kemandirian pedagang mengelola katalog</p>
+                        </div>
+                        <button onclick="closeAddMenuModal()" class="w-8 h-8 bg-white/15 hover:bg-white/25 rounded-full flex items-center justify-center">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <form onsubmit="handleNewMenuSubmit(event)" class="p-5 overflow-y-auto space-y-3 text-xs flex-1">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Nama Kuliner UMKM *</label>
+                            <input type="text" id="new-menu-name" required placeholder="Misal: Nasi Uduk Betawi Komplit" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Kategori *</label>
+                                <select id="new-menu-cat" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <option value="Makanan Berat">Makanan Berat</option>
+                                    <option value="Camilan">Camilan</option>
+                                    <option value="Minuman">Minuman</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Harga (Rp) *</label>
+                                <input type="number" id="new-menu-price" required min="1000" step="500" placeholder="20000" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Nama Mitra Pedagang *</label>
+                            <input type="text" id="new-menu-merchant" required placeholder="Misal: Warung Mpok Leha" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Deskripsi Singkat *</label>
+                            <textarea id="new-menu-desc" rows="2" required placeholder="Jelaskan cita rasa khas produk..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Daftar Bahan Utama & Pemasok Lokal (Pisahkan dengan koma) *</label>
+                            <textarea id="new-menu-ingredients" rows="2" required placeholder="Beras Pulen (Petani Karawang), Santan Kelapa (Pasar Ciputat), Telur Ayam (Peternak Lokal)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-xl shadow mt-2 transition">
+                            Simpan & Terbitkan ke Katalog
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- MODAL 3: STRUK DIGITAL TRANSAKSI BERHASIL                 -->
+            <!-- ========================================================= -->
+            <div id="modal-receipt" class="hidden absolute inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+                <div class="bg-white w-full rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+                    <div class="bg-emerald-600 text-white p-5 text-center relative">
+                        <div class="w-12 h-12 bg-white text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2 shadow">
+                            <i data-lucide="check" class="w-7 h-7 stroke-[3]"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-base">Transaksi Berhasil!</h3>
+                        <p class="text-xs text-emerald-100 mt-0.5">Terima kasih telah mendukung ekonomi UMKM lokal</p>
+                    </div>
+                    <div id="receipt-content" class="p-5 space-y-3 text-xs">
+                        <!-- Konten struk dirender dinamis -->
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-200 flex gap-2">
+                        <button onclick="closeReceiptModal()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                            Selesai & Lihat Riwayat
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript Logic Lengkap -->
+    <script>
+        // ==========================================
+        // 1. DATA DUMMY LOKAL (TANPA DATABASE)
+        // ==========================================
+        let menuItems = [
+            {
+                id: 1,
+                name: "Nasi Goreng Kampung Rempah",
+                category: "Makanan Berat",
+                price: 22000,
+                emoji: "🍛",
+                bgGradient: "from-amber-100 to-orange-100",
+                merchant: "Warung Nasi Pak Budi",
+                shortIngredients: "Beras Cianjur, Bumbu Rempah Nusantara, Telur Kampung, Ayam Suwir",
+                description: "Nasi goreng tradisional dimasak dengan bumbu ulek warisan keluarga tanpa MSG buatan, menghasilkan aroma rempah khas Nusantara yang menggugah selera.",
+                ingredientsDetail: [
+                    { item: "Beras Pandan Wangi", source: "Gabungan Kelompok Tani (Gapoktan) Cianjur" },
+                    { item: "Bawang Merah & Cabai Keriting", source: "Petani Hortikultura Brebes" },
+                    { item: "Telur Ayam Kampung", source: "Peternak Mandiri Bogor" },
+                    { item: "Kecap Manis Kedelai Hitam", source: "Pengrajin Kecap UMKM Majalengka" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Ayam Bakar Madu UMKM",
+                category: "Makanan Berat",
+                price: 28000,
+                emoji: "🍗",
+                bgGradient: "from-orange-100 to-red-100",
+                merchant: "Dapur Bakar Ibu Ratna",
+                shortIngredients: "Ayam Pejantan Segar, Madu Hutan Asli, Lengkuas, Sambal Terasi",
+                description: "Ayam ungkep rempah kuning yang dibakar perlahan dengan olesan madu hutan murni, disajikan bersama lalapan segar dan sambal terasi dadak.",
+                ingredientsDetail: [
+                    { item: "Daging Ayam Segar", source: "Koperasi Peternak Unggas Sukabumi" },
+                    { item: "Madu Hutan Murni", source: "Kelompok Tani Hutan Baduy, Banten" },
+                    { item: "Jahe, Kunyit & Lengkuas", source: "Pasar Induk Petani Lokal" },
+                    { item: "Terasi Udang Rebon", source: "Nelayan Tradisional Cirebon" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Soto Betawi Kuah Susu",
+                category: "Makanan Berat",
+                price: 30000,
+                emoji: "🍲",
+                bgGradient: "from-yellow-100 to-amber-100",
+                merchant: "Soto Betawi Bang Jali",
+                shortIngredients: "Daging Sapi Lokal, Susu Segar, Kapulaga, Emping Melinjo",
+                description: "Kuah gurih perpaduan kaldu sapi rebusan 4 jam dan susu sapi segar tanpa santan berlebih, lengkap dengan potongan daging empuk dan emping.",
+                ingredientsDetail: [
+                    { item: "Daging Sapi Has Dalam", source: "RPH Bersertifikat Halal Tangerang Selatan" },
+                    { item: "Susu Sapi Murni", source: "Koperasi Peternak Sapi Perah Lembang" },
+                    { item: "Rempah Kayu Manis & Cengkeh", source: "Petani Rempah Lampung" },
+                    { item: "Emping Melinjo", source: "Pengrajin Rumah Tangga Pandeglang" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Pempek Palembang Asli",
+                category: "Camilan",
+                price: 18000,
+                emoji: "🥟",
+                bgGradient: "from-emerald-100 to-teal-100",
+                merchant: "Pempek Cek Ayu",
+                shortIngredients: "Ikan Tenggiri Segar, Tepung Sagu Tani, Gula Batok Lubuklinggau",
+                description: "Paket pempek kapal selam mini dan lenjer berbahan ikan tenggiri murni tanpa pengawet, disiram cuko pedas manis asam yang kental.",
+                ingredientsDetail: [
+                    { item: "Ikan Tenggiri Giling", source: "Koperasi Nelayan Pesisir Bangka & Palembang" },
+                    { item: "Tepung Sagu Tani", source: "UMKM Pengolah Sagu Bogor" },
+                    { item: "Gula Aren Batok", source: "Petani Aren Lubuklinggau" },
+                    { item: "Asam Jawa & Bawang Putih", source: "Pemasok Bahan Pokok Lokal" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Tahu Gejrot Cirebon",
+                category: "Camilan",
+                price: 12000,
+                emoji: "🧆",
+                bgGradient: "from-amber-100 to-yellow-100",
+                merchant: "Tahu Gejrot Mang Ocid",
+                shortIngredients: "Tahu Pong Sumedang, Gula Merah Tebu, Bawang Merah, Cabai Rawit",
+                description: "Tahu goreng kopong renyah yang dipotong kecil lalu disiram kuah gula merah asam manis dengan ulekan kasar bawang merah dan cabai rawit hijau.",
+                ingredientsDetail: [
+                    { item: "Tahu Pong Kedelai Lokal", source: "Pabrik Tahu Rumahan Sumedang" },
+                    { item: "Gula Merah Cair", source: "Petani Tebu Cirebon" },
+                    { item: "Cabai Rawit Hijau & Bawang", source: "Petani Sayur Majalengka" }
+                ]
+            },
+            {
+                id: 6,
+                name: "Es Cendol Gula Aren",
+                category: "Minuman",
+                price: 10000,
+                emoji: "🧋",
+                bgGradient: "from-emerald-100 to-lime-100",
+                merchant: "Cendol Dawet Ibu Ning",
+                shortIngredients: "Tepung Hunkwe, Daun Pandan Suji Asli, Gula Aren Organik, Santan",
+                description: "Minuman pelepas dahaga dengan bulir cendol hijau alami dari sari daun suji dan pandan, dipadu legitnya gula aren cair organik.",
+                ingredientsDetail: [
+                    { item: "Ekstrak Daun Suji & Pandan", source: "Kebun Toga Warga Ciputat" },
+                    { item: "Gula Aren Cair Organik", source: "Petani Gula Aren Lebak, Banten" },
+                    { item: "Kelapa Parut Segar", source: "Petani Kelapa Lampung Selatan" }
+                ]
+            }
+        ];
+
+        const branches = [
+            {
+                id: "ciputat",
+                name: "Cabang Ciputat (Area Kampus)",
+                address: "Jl. Ir. H. Juanda No. 45, Ciputat Timur, Tangerang Selatan (Dekat Gerbang Kampus)",
+                hours: "08.00 - 22.00 WIB",
+                isOpen: true,
+                phone: "0812-8890-1122",
+                facilities: ["Dine-in", "Takeaway", "QRIS UMKM", "Wi-Fi Gratis"],
+                mapPos: { top: "55%", left: "32%" },
+                distance: "0.8 km dari lokasi Anda"
+            },
+            {
+                id: "jaksel",
+                name: "Cabang Jakarta Selatan (Blok M)",
+                address: "Jl. Melawai Raya No. 18, Kebayoran Baru, Jakarta Selatan",
+                hours: "09.00 - 23.00 WIB",
+                isOpen: true,
+                phone: "0813-7741-3344",
+                facilities: ["Dine-in", "Takeaway", "QRIS UMKM", "Area Parkir"],
+                mapPos: { top: "28%", left: "48%" },
+                distance: "6.4 km dari lokasi Anda"
+            },
+            {
+                id: "depok",
+                name: "Cabang Depok (Margonda)",
+                address: "Jl. Margonda Raya No. 210, Beji, Kota Depok",
+                hours: "08.30 - 22.00 WIB",
+                isOpen: true,
+                phone: "0857-9901-5566",
+                facilities: ["Dine-in", "Takeaway", "QRIS UMKM", "Musholla"],
+                mapPos: { top: "72%", left: "62%" },
+                distance: "9.1 km dari lokasi Anda"
+            },
+            {
+                id: "bekasi",
+                name: "Cabang Bekasi (Summarecon)",
+                address: "Jl. Bulevar Ahmad Yani Blok M No. 12, Bekasi Utara, Kota Bekasi",
+                hours: "10.00 - 21.00 WIB",
+                isOpen: false,
+                phone: "0821-6654-7788",
+                facilities: ["Takeaway", "QRIS UMKM"],
+                mapPos: { top: "30%", left: "78%" },
+                distance: "18.5 km dari lokasi Anda"
+            }
+        ];
+
+        const vouchers = [
+            {
+                code: "BANGGAUMKM",
+                title: "Diskon Ekonomi Kerakyatan 20%",
+                desc: "Potongan 20% untuk semua kuliner lokal tanpa minimum pembelian.",
+                type: "percent",
+                value: 20,
+                maxDiscount: 25000,
+                badge: "Terpopuler"
+            },
+            {
+                code: "HEMAT10RB",
+                title: "Potongan Langsung Rp 10.000",
+                desc: "Berlaku untuk total transaksi minimal Rp 30.000 di seluruh cabang.",
+                type: "nominal",
+                value: 10000,
+                minOrder: 30000,
+                badge: "Subsidi Mahasiswa"
+            },
+            {
+                code: "JUMATBERKAH",
+                title: "Promo Berkah UMKM 15%",
+                desc: "Dukung pedagang lokal dengan potongan harga 15% (maks. Rp 15.000).",
+                type: "percent",
+                value: 15,
+                maxDiscount: 15000,
+                badge: "Spesial Pekan Ini"
+            }
+        ];
+
+        // ==========================================
+        // 2. STATE APLIKASI
+        // ==========================================
+        let currentCategory = "Semua";
+        let selectedBranchId = "ciputat";
+        let cart = [
+            { menuId: 1, qty: 1 },
+            { menuId: 6, qty: 1 }
+        ]; // Pre-filled 2 item agar saat presentasi UAS keranjang langsung terisi siap demo
+        let appliedCoupon = null;
+        let selectedPaymentMethod = "QRIS UMKM";
+        let transactionHistory = [];
+
+        // Helper Format Rupiah
+        function formatRupiah(num) {
+            return "Rp " + num.toLocaleString("id-ID");
+        }
+
+        // Helper Toast Notifikasi (Pengganti alert)
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const bgColor = type === "success" ? "bg-emerald-800 border-emerald-600" : "bg-amber-600 border-amber-400";
+            toast.className = `${bgColor} text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-2 transition-all duration-300 transform translate-y-0 opacity-100`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'success' ? 'check-circle' : 'info'}" class="w-4 h-4 shrink-0 text-amber-300"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "-translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // ==========================================
+        // 3. NAVIGASI UTAMA & SUB-NAVIGASI
+        // ==========================================
+        function switchMainTab(tabName, subTab = null) {
+            // Sembunyikan semua section utama
+            ["menu", "cabang", "transaksi"].forEach(id => {
+                document.getElementById(`section-${id}`).classList.add("hidden");
+                const btn = document.getElementById(`nav-btn-${id}`);
+                btn.classList.remove("text-emerald-700", "bg-emerald-50", "font-bold");
+                btn.classList.add("text-slate-500", "font-medium");
+            });
+
+            // Tampilkan section yang dipilih
+            document.getElementById(`section-${tabName}`).classList.remove("hidden");
+            const activeBtn = document.getElementById(`nav-btn-${tabName}`);
+            activeBtn.classList.remove("text-slate-500", "font-medium");
+            activeBtn.classList.add("text-emerald-700", "bg-emerald-50", "font-bold");
+
+            if (tabName === "transaksi" && subTab) {
+                switchSubTab(subTab);
+            }
+
+            document.getElementById("main-content").scrollTop = 0;
+            lucide.createIcons();
+        }
+
+        function switchSubTab(subName) {
+            ["kupon", "kasir", "cs"].forEach(id => {
+                document.getElementById(`subview-${id}`).classList.add("hidden");
+                const btn = document.getElementById(`subtab-btn-${id}`);
+                btn.classList.remove("bg-white", "text-emerald-700", "shadow-sm");
+                btn.classList.add("text-slate-600");
+            });
+
+            document.getElementById(`subview-${subName}`).classList.remove("hidden");
+            const activeSubBtn = document.getElementById(`subtab-btn-${subName}`);
+            activeSubBtn.classList.remove("text-slate-600");
+            activeSubBtn.classList.add("bg-white", "text-emerald-700", "shadow-sm");
+
+            if (subName === "kasir") {
+                renderCart();
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 4. LOGIKA FITUR 1: DAFTAR MENU & BAHAN
+        // ==========================================
+        function setCategoryFilter(category) {
+            currentCategory = category;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "cat-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm shrink-0 transition";
+                } else {
+                    btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 shrink-0 transition";
+                }
+            });
+            renderMenuList();
+        }
+
+        function renderMenuList() {
+            const grid = document.getElementById("menu-grid");
+            const searchQuery = document.getElementById("menu-search").value.toLowerCase();
+
+            const filtered = menuItems.filter(item => {
+                const matchCat = currentCategory === "Semua" || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery) ||
+                                    item.shortIngredients.toLowerCase().includes(searchQuery) ||
+                                    item.merchant.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+                        <p class="text-sm font-bold text-slate-700">Menu tidak ditemukan</p>
+                        <p class="text-xs text-slate-500 mt-1">Coba kata kunci atau kategori lain.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm hover:shadow-md transition flex gap-3.5">
+                    <!-- Ilustrasi Menu -->
+                    <div class="w-24 h-24 rounded-2xl bg-gradient-to-br ${item.bgGradient} flex flex-col items-center justify-center shrink-0 border border-black/5 relative">
+                        <span class="text-4xl">${item.emoji}</span>
+                        <span class="mt-1 text-[9px] font-bold px-1.5 py-0.5 bg-white/80 text-slate-700 rounded-md">${item.category}</span>
+                    </div>
+
+                    <!-- Info Produk -->
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-1">
+                                <h3 class="font-display font-bold text-sm text-slate-800 leading-snug truncate">${item.name}</h3>
+                            </div>
+                            <p class="text-[11px] text-emerald-700 font-semibold">${item.merchant}</p>
+                            <p class="text-[11px] text-slate-500 line-clamp-2 mt-1 leading-tight">
+                                <span class="font-semibold text-slate-600">Bahan:</span> ${item.shortIngredients}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100">
+                            <span class="font-display font-extrabold text-sm text-amber-600">${formatRupiah(item.price)}</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openDetailModal(${item.id})" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition">
+                                    Detail Bahan
+                                </button>
+                                <button onclick="addToCart(${item.id})" class="p-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition active:scale-95" title="Tambah ke Transaksi">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            lucide.createIcons();
+        }
+
+        // Modal Detail Bahan & Asal Pemasok
+        function openDetailModal(menuId) {
+            const item = menuItems.find(m => m.id === menuId);
+            if (!item) return;
+
+            document.getElementById("modal-menu-emoji").textContent = item.emoji;
+            document.getElementById("modal-menu-category").textContent = item.category;
+            document.getElementById("modal-menu-title").textContent = item.name;
+            document.getElementById("modal-menu-merchant").textContent = `Mitra Pedagang: ${item.merchant}`;
+            document.getElementById("modal-menu-price").textContent = formatRupiah(item.price);
+            document.getElementById("modal-menu-desc").textContent = item.description;
+
+            const ingList = document.getElementById("modal-menu-ingredients");
+            ingList.innerHTML = item.ingredientsDetail.map(ing => `
+                <li class="bg-white p-2.5 rounded-xl border border-emerald-100 flex items-start justify-between gap-2">
+                    <span class="font-bold text-slate-800">${ing.item}</span>
+                    <span class="text-[11px] text-emerald-700 font-medium text-right bg-emerald-50 px-2 py-0.5 rounded-md">${ing.source}</span>
+                </li>
+            `).join("");
+
+            const addBtn = document.getElementById("modal-add-to-cart-btn");
+            addBtn.onclick = () => {
+                addToCart(item.id);
+                closeDetailModal();
+            };
+
+            document.getElementById("modal-detail-menu").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById("modal-detail-menu").classList.add("hidden");
+        }
+
+        // Simulasi Tambah Menu Baru oleh Pedagang
+        function openAddMenuModal() {
+            document.getElementById("modal-add-menu").classList.remove("hidden");
+        }
+
+        function closeAddMenuModal() {
+            document.getElementById("modal-add-menu").classList.add("hidden");
+        }
+
+        function handleNewMenuSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("new-menu-name").value.trim();
+            const category = document.getElementById("new-menu-cat").value;
+            const price = parseInt(document.getElementById("new-menu-price").value, 10);
+            const merchant = document.getElementById("new-menu-merchant").value.trim();
+            const desc = document.getElementById("new-menu-desc").value.trim();
+            const rawIngredients = document.getElementById("new-menu-ingredients").value.trim();
+
+            const emojiMap = {
+                "Makanan Berat": "🍱",
+                "Camilan": "🍘",
+                "Minuman": "🥤"
+            };
+
+            const parsedIngredients = rawIngredients.split(",").map(str => {
+                const match = str.match(/(.*?)\((.*?)\)/);
+                if (match) {
+                    return { item: match[1].trim(), source: match[2].trim() };
+                }
+                return { item: str.trim(), source: "Pemasok UMKM Lokal" };
+            });
+
+            const newItem = {
+                id: Date.now(),
+                name,
+                category,
+                price,
+                emoji: emojiMap[category] || "🍽️",
+                bgGradient: "from-emerald-100 to-amber-100",
+                merchant,
+                shortIngredients: parsedIngredients.map(i => i.item).join(", "),
+                description: desc,
+                ingredientsDetail: parsedIngredients
+            };
+
+            menuItems.unshift(newItem);
+            e.target.reset();
+            closeAddMenuModal();
+            setCategoryFilter("Semua");
+            showToast(`Menu "${name}" berhasil ditambahkan ke katalog UMKM!`);
+        }
+
+        // ==========================================
+        // 5. LOGIKA FITUR 2: LOKASI CABANG GERAI
+        // ==========================================
+        function renderBranches() {
+            const listContainer = document.getElementById("branch-list");
+            const pinsContainer = document.getElementById("map-pins-container");
+            const activeBranch = branches.find(b => b.id === selectedBranchId) || branches[0];
+
+            // Update Header & Peta
+            document.getElementById("active-branch-label").textContent = activeBranch.name;
+            document.getElementById("map-selected-name").textContent = activeBranch.name;
+
+            // Render Pin di Peta Visual
+            pinsContainer.innerHTML = branches.map(b => {
+                const isSelected = b.id === selectedBranchId;
+                return `
+                    <button onclick="selectBranch('${b.id}')" style="top: ${b.mapPos.top}; left: ${b.mapPos.left};"
+                        class="absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center transition-transform ${isSelected ? 'scale-110 z-20' : 'opacity-80 hover:opacity-100 z-10'}">
+                        <span class="px-2 py-0.5 rounded-md text-[9px] font-extrabold shadow-sm mb-1 whitespace-nowrap ${isSelected ? 'bg-emerald-800 text-white' : 'bg-white text-slate-700 border border-slate-200'}">
+                            ${b.name.split(" ")[1]}
+                        </span>
+                        <div class="relative w-6 h-6 rounded-full flex items-center justify-center shadow-md ${isSelected ? 'bg-emerald-600 text-white animate-pulse-ring' : 'bg-amber-500 text-white'}">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+
+            // Render Kartu Cabang
+            listContainer.innerHTML = branches.map(b => {
+                const isSelected = b.id === selectedBranchId;
+                return `
+                    <div class="bg-white rounded-2xl p-4 border-2 transition shadow-sm ${isSelected ? 'border-emerald-600 bg-emerald-50/20' : 'border-slate-200'}">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-display font-bold text-sm text-slate-800">${b.name}</h3>
+                                </div>
+                                <p class="text-[11px] text-amber-600 font-semibold mt-0.5">${b.distance}</p>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${b.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
+                                ${b.isOpen ? '● Buka Sekarang' : '● Tutup'}
+                            </span>
+                        </div>
+
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${b.address}</p>
+
+                        <div class="mt-2.5 flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-600"></i> ${b.hours}</span>
+                            <span class="flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i> ${b.phone}</span>
+                        </div>
+
+                        <div class="mt-2.5 flex flex-wrap gap-1.5">
+                            ${b.facilities.map(fac => `<span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${fac}</span>`).join("")}
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                            <button onclick="selectBranch('${b.id}', true)" class="flex-1 py-2 rounded-xl text-xs font-bold transition ${isSelected ? 'bg-emerald-700 text-white' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'}">
+                                ${isSelected ? '✓ Cabang Terpilih' : 'Pilih Cabang Ini'}
+                            </button>
+                            <button onclick="simulateRoute('${b.name}')" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1 transition">
+                                <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-500"></i>
+                                <span>Rute</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        function selectBranch(branchId, notify = false) {
+            selectedBranchId = branchId;
+            renderBranches();
+            if (notify) {
+                const branch = branches.find(b => b.id === branchId);
+                showToast(`Gerai aktif diubah ke ${branch.name}`);
+            }
+        }
+
+        function simulateRoute(branchName = null) {
+            const target = branchName || branches.find(b => b.id === selectedBranchId).name;
+            showToast(`Membuka navigasi GPS menuju ${target}...`, "info");
+        }
+
+        // ==========================================
+        // 6. LOGIKA FITUR 3: KUPON, TRANSAKSI & CS
+        // ==========================================
+        function renderVouchers() {
+            const list = document.getElementById("voucher-list");
+            list.innerHTML = vouchers.map(v => {
+                const isApplied = appliedCoupon && appliedCoupon.code === v.code;
+                return `
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm relative overflow-hidden">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="inline-block text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md mb-1">${v.badge}</span>
+                                <h4 class="font-display font-bold text-sm text-slate-800">${v.title}</h4>
+                                <p class="text-xs text-slate-500 mt-1">${v.desc}</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-dashed border-slate-200 flex items-center justify-between">
+                            <div class="bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 font-mono font-bold text-xs text-emerald-800 tracking-wider">
+                                ${v.code}
+                            </div>
+                            <button onclick="claimAndUseVoucher('${v.code}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${isApplied ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'}">
+                                ${isApplied ? '✓ Sedang Dipakai' : 'Klaim & Pakai Kupon'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function claimAndUseVoucher(code) {
+            const voucher = vouchers.find(v => v.code === code);
+            if (!voucher) return;
+
+            const subtotal = calculateSubtotal();
+            if (voucher.minOrder && subtotal < voucher.minOrder) {
+                showToast(`Minimal belanja ${formatRupiah(voucher.minOrder)} untuk kupon ${code}`, "info");
+                return;
+            }
+
+            appliedCoupon = voucher;
+            document.getElementById("coupon-input").value = voucher.code;
+            renderVouchers();
+            switchSubTab("kasir");
+            showToast(`Kupon ${voucher.code} berhasil diterapkan!`);
+        }
+
+        function applyCouponFromInput() {
+            const inputCode = document.getElementById("coupon-input").value.trim().toUpperCase();
+            if (!inputCode) {
+                showToast("Masukkan kode kupon terlebih dahulu", "info");
+                return;
+            }
+            const found = vouchers.find(v => v.code === inputCode);
+            if (!found) {
+                showToast("Kode kupon tidak valid. Coba BANGGAUMKM atau HEMAT10RB", "info");
+                return;
+            }
+            claimAndUseVoucher(found.code);
+        }
+
+        function removeCoupon() {
+            appliedCoupon = null;
+            document.getElementById("coupon-input").value = "";
+            renderVouchers();
+            renderCart();
+            showToast("Kupon diskon dilepas", "info");
+        }
+
+        // Manajemen Keranjang Belanja
+        function addToCart(menuId) {
+            const existing = cart.find(c => c.menuId === menuId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ menuId, qty: 1 });
+            }
+            updateCartBadges();
+            const item = menuItems.find(m => m.id === menuId);
+            showToast(`${item.name} ditambahkan ke keranjang!`);
+        }
+
+        function updateCartQty(menuId, delta) {
+            const idx = cart.findIndex(c => c.menuId === menuId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartBadges();
+            renderCart();
+        }
+
+        function updateCartBadges() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById("header-cart-badge");
+            const dot = document.getElementById("nav-cart-dot");
+
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove("hidden");
+                dot.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+                dot.classList.add("hidden");
+            }
+        }
+
+        function calculateSubtotal() {
+            return cart.reduce((total, c) => {
+                const menu = menuItems.find(m => m.id === c.menuId);
+                return total + (menu ? menu.price * c.qty : 0);
+            }, 0);
+        }
+
+        function calculateDiscount(subtotal) {
+            if (!appliedCoupon || subtotal === 0) return 0;
+            if (appliedCoupon.minOrder && subtotal < appliedCoupon.minOrder) {
+                appliedCoupon = null;
+                return 0;
+            }
+            if (appliedCoupon.type === "nominal") {
+                return Math.min(appliedCoupon.value, subtotal);
+            }
+            if (appliedCoupon.type === "percent") {
+                const rawDisc = Math.round((subtotal * appliedCoupon.value) / 100);
+                return appliedCoupon.maxDiscount ? Math.min(rawDisc, appliedCoupon.maxDiscount) : rawDisc;
+            }
+            return 0;
+        }
+
+        function renderCart() {
+            const container = document.getElementById("cart-items-list");
+            const subtotal = calculateSubtotal();
+            const discount = calculateDiscount(subtotal);
+            const finalTotal = Math.max(0, subtotal - discount);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 text-center border border-slate-200">
+                        <p class="text-xs font-bold text-slate-700">Keranjang transaksi masih kosong</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Pilih kuliner lokal favorit Anda di tab Daftar Menu.</p>
+                        <button onclick="switchMainTab('menu')" class="mt-3 bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">Lihat Daftar Menu</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(c => {
+                    const menu = menuItems.find(m => m.id === c.menuId);
+                    if (!menu) return "";
+                    return `
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="text-2xl bg-slate-100 w-10 h-10 rounded-xl flex items-center justify-center shrink-0">${menu.emoji}</span>
+                                <div class="truncate">
+                                    <h4 class="text-xs font-bold text-slate-800 truncate">${menu.name}</h4>
+                                    <p class="text-[11px] font-semibold text-amber-600">${formatRupiah(menu.price)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button onclick="updateCartQty(${menu.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">-</button>
+                                <span class="text-xs font-bold w-5 text-center">${c.qty}</span>
+                                <button onclick="updateCartQty(${menu.id}, 1)" class="w-7 h-7 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            // Update Banner Kupon
+            const couponBanner = document.getElementById("applied-coupon-banner");
+            if (appliedCoupon && discount > 0) {
+                couponBanner.classList.remove("hidden");
+                document.getElementById("applied-coupon-text").textContent = `Kupon ${appliedCoupon.code} aktif (-${formatRupiah(discount)})`;
+            } else {
+                couponBanner.classList.add("hidden");
+            }
+
+            document.getElementById("summary-subtotal").textContent = formatRupiah(subtotal);
+            document.getElementById("summary-discount").textContent = `- ${formatRupiah(discount)}`;
+            document.getElementById("summary-total").textContent = formatRupiah(finalTotal);
+            lucide.createIcons();
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll(".pay-method-btn").forEach(btn => {
+                if (btn.dataset.method === method) {
+                    btn.className = "pay-method-btn active p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 text-center transition";
+                } else {
+                    btn.className = "pay-method-btn p-2.5 rounded-xl border border-slate-200 bg-white text-center hover:bg-slate-50 transition";
+                }
+            });
+        }
+
+        function processCheckout() {
+            if (cart.length === 0) {
+                showToast("Keranjang masih kosong! Tambahkan menu dulu.", "info");
+                return;
+            }
+
+            const subtotal = calculateSubtotal();
+            const discount = calculateDiscount(subtotal);
+            const total = Math.max(0, subtotal - discount);
+            const branch = branches.find(b => b.id === selectedBranchId);
+            const txId = "TRX-" + Math.floor(100000 + Math.random() * 900000);
+            const timestamp = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+
+            const orderItems = cart.map(c => {
+                const m = menuItems.find(item => item.id === c.menuId);
+                return { name: m.name, qty: c.qty, price: m.price * c.qty };
+            });
+
+            const txRecord = {
+                id: txId,
+                branchName: branch.name,
+                items: orderItems,
+                subtotal,
+                discount,
+                total,
+                paymentMethod: selectedPaymentMethod,
+                couponCode: appliedCoupon ? appliedCoupon.code : "-",
+                time: timestamp
+            };
+
+            transactionHistory.unshift(txRecord);
+            document.getElementById("history-count-badge").textContent = transactionHistory.length;
+
+            // Tampilkan Modal Struk Digital
+            const receiptContent = document.getElementById("receipt-content");
+            receiptContent.innerHTML = `
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5">
+                    <div class="flex justify-between"><span class="text-slate-500">No. Referensi</span><span class="font-mono font-bold text-slate-800">${txRecord.id}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Gerai UMKM</span><span class="font-semibold text-slate-800 text-right">${txRecord.branchName}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Metode Bayar</span><span class="font-bold text-emerald-700">${txRecord.paymentMethod}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Waktu</span><span class="text-slate-700">${txRecord.time}</span></div>
+                </div>
+                <div class="space-y-1.5 border-t border-b border-dashed border-slate-200 py-2.5">
+                    ${txRecord.items.map(i => `
+                        <div class="flex justify-between">
+                            <span class="text-slate-700">${i.qty}x ${i.name}</span>
+                            <span class="font-semibold text-slate-800">${formatRupiah(i.price)}</span>
+                        </div>
+                    `).join("")}
+                </div>
+                <div class="space-y-1">
+                    <div class="flex justify-between text-slate-500"><span>Subtotal</span><span>${formatRupiah(txRecord.subtotal)}</span></div>
+                    <div class="flex justify-between text-emerald-600"><span>Diskon (${txRecord.couponCode})</span><span>- ${formatRupiah(txRecord.discount)}</span></div>
+                    <div class="flex justify-between font-display font-extrabold text-sm text-slate-900 pt-1"><span>Total Dibayar</span><span class="text-emerald-700">${formatRupiah(txRecord.total)}</span></div>
+                </div>
+            `;
+
+            document.getElementById("modal-receipt").classList.remove("hidden");
+
+            // Reset keranjang & kupon setelah transaksi sukses
+            cart = [];
+            appliedCoupon = null;
+            document.getElementById("coupon-input").value = "";
+            updateCartBadges();
+            renderVouchers();
+            renderCart();
+            renderTransactionHistory();
+        }
+
+        function closeReceiptModal() {
+            document.getElementById("modal-receipt").classList.add("hidden");
+            toggleTransactionView("history");
+        }
+
+        function toggleTransactionView(view) {
+            const cartContainer = document.getElementById("tx-cart-container");
+            const historyContainer = document.getElementById("tx-history-container");
+            const cartBtn = document.getElementById("tx-view-cart-btn");
+            const historyBtn = document.getElementById("tx-view-history-btn");
+
+            if (view === "cart") {
+                cartContainer.classList.remove("hidden");
+                historyContainer.classList.add("hidden");
+                cartBtn.className = "text-xs font-bold text-emerald-700 border-b-2 border-emerald-600 pb-1";
+                historyBtn.className = "text-xs font-semibold text-slate-500 pb-1 flex items-center gap-1";
+            } else {
+                cartContainer.classList.add("hidden");
+                historyContainer.classList.remove("hidden");
+                historyBtn.className = "text-xs font-bold text-emerald-700 border-b-2 border-emerald-600 pb-1 flex items-center gap-1";
+                cartBtn.className = "text-xs font-semibold text-slate-500 pb-1";
+                renderTransactionHistory();
+            }
+        }
+
+        function renderTransactionHistory() {
+            const container = document.getElementById("tx-history-container");
+            if (transactionHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 text-center border border-slate-200">
+                        <p class="text-xs font-bold text-slate-700">Belum ada riwayat transaksi sesi ini</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Transaksi yang selesai diproses akan tercatat di sini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = transactionHistory.map(tx => `
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2 text-xs">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <div>
+                            <span class="font-mono font-bold text-emerald-700">${tx.id}</span>
+                            <p class="text-[10px] text-slate-400">${tx.time} • ${tx.branchName}</p>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Lunas (${tx.paymentMethod})</span>
+                    </div>
+                    <div class="text-slate-600 text-[11px]">
+                        ${tx.items.map(i => `${i.qty}x ${i.name}`).join(", ")}
+                    </div>
+                    <div class="flex items-center justify-between pt-1 font-bold">
+                        <span class="text-slate-500">Total Bayar</span>
+                        <span class="text-emerald-700">${formatRupiah(tx.total)}</span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // ==========================================
+        // 7. LOGIKA CUSTOMER SERVICE (CHAT, FAQ, FORM)
+        // ==========================================
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendChatBubble(text, "user");
+            input.value = "";
+
+            setTimeout(() => {
+                const reply = generateBotReply(text);
+                appendChatBubble(reply, "bot");
+            }, 550);
+        }
+
+        function sendQuickChat(question) {
+            appendChatBubble(question, "user");
+            setTimeout(() => {
+                const reply = generateBotReply(question);
+                appendChatBubble(reply, "bot");
+            }, 500);
+        }
+
+        function appendChatBubble(text, sender) {
+            const box = document.getElementById("chat-messages");
+            const div = document.createElement("div");
+
+            if (sender === "user") {
+                div.className = "flex justify-end";
+                div.innerHTML = `
+                    <div class="bg-emerald-600 text-white p-2.5 rounded-2xl rounded-tr-none shadow-sm max-w-[80%]">
+                        ${text}
+                    </div>
+                `;
+            } else {
+                div.className = "flex items-start gap-2";
+                div.innerHTML = `
+                    <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">CS</div>
+                    <div class="bg-white border border-slate-200 p-2.5 rounded-2xl rounded-tl-none shadow-sm text-slate-700 max-w-[82%]">
+                        ${text}
+                    </div>
+                `;
+            }
+
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function generateBotReply(msg) {
+            const lower = msg.toLowerCase();
+            if (lower.includes("kupon") || lower.includes("diskon") || lower.includes("promo")) {
+                return "Anda bisa menggunakan kode <strong>BANGGAUMKM</strong> (diskon 20%) atau <strong>HEMAT10RB</strong> di tab Kupon & Kasir untuk potongan harga langsung!";
+            }
+            if (lower.includes("bahan") || lower.includes("halal") || lower.includes("lokal")) {
+                return "Seluruh mitra NusaUMKM menggunakan 100% bahan baku halal dari petani, peternak, dan nelayan lokal. Klik tombol <strong>Detail Bahan</strong> pada kartu menu untuk melihat asal pemasoknya.";
+            }
+            if (lower.includes("daftar") || lower.includes("mitra") || lower.includes("pedagang")) {
+                return "Pendaftaran mitra pedagang UMKM gratis tanpa biaya komisi! Silakan isi formulir pengajuan di bawah atau kunjungi cabang terdekat kami.";
+            }
+            if (lower.includes("cabang") || lower.includes("buka") || lower.includes("lokasi")) {
+                return "Kami hadir di Ciputat, Jakarta Selatan, Depok, dan Bekasi. Cek jam operasional lengkapnya di menu <strong>Lokasi Cabang</strong>.";
+            }
+            return "Terima kasih atas pesan Anda. Tim pendamping UMKM kami siap membantu mewujudkan kemandirian ekonomi lokal. Silakan pilih topik cepat di atas atau isi form masukan di bawah.";
+        }
+
+        function toggleFaq(index) {
+            const body = document.getElementById(`faq-body-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            body.classList.toggle("hidden");
+            icon.classList.toggle("rotate-180");
+        }
+
+        function submitFeedbackForm(e) {
+            e.preventDefault();
+            const name = document.getElementById("fb-name").value.trim();
+            e.target.reset();
+            showToast(`Terima kasih ${name}! Aspirasi Anda telah diterima tim NusaUMKM.`);
+        }
+
+        // ==========================================
+        // 8. INISIALISASI SAAT HALAMAN DIMUAT
+        // ==========================================
+        window.onload = function() {
+            renderMenuList();
+            renderBranches();
+            renderVouchers();
+            updateCartBadges();
+            renderCart();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="OSCP+ at four: a satirical badge lab for a four-year-old with NASA-sized ambitions.">
+  <title>OSCP+ at four — Tiny Hacker Academy</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="OSCP+ at four, home"><span class="brand-mark" aria-hidden="true">04<span>+</span></span><span>OSCP+<br>AT FOUR</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#brief">Mission brief</a>
+      <a href="#lab">Review lab</a>
+      <a class="nav-pill" href="/health" target="_blank" rel="noopener">Academy status <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="brief" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> TINY HACKER ACADEMY <span class="slash" aria-hidden="true">//</span> RÉSUMÉ REVIEW 2026</div>
+        <h1 id="hero-title">OSCP+ at four.<br><em>NASA by ten?</em></h1>
+        <p class="hero-lead">That is the very serious career plan in DimasWiki's very unserious Short. Before this academy prints your next badge, its reviewer must stamp your proof canvas.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#lab">Enter the badge lab <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="https://www.youtube.com/shorts/NZqyZkTRdh8" target="_blank" rel="noopener noreferrer">Watch the résumé <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-stats" aria-label="Academy statistics">
+          <div><strong>04</strong><span>age on the badge*</span></div>
+          <div><strong>10</strong><span>NASA deadline*</span></div>
+          <div><strong>01</strong><span>reviewer in the way</span></div>
+        </div>
+        <p class="fine-print">*Satirical credentials from the Short. The academy is fictional.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="badge badge-top" aria-hidden="true"><span>AGE</span><strong>04</strong><small>YEAR OLD EXPERT</small></div>
+        <div class="badge badge-nasa" aria-hidden="true"><span>NEXT STOP</span><strong>NASA?</strong><small>BEFORE 10, APPARENTLY</small></div>
+        <div class="video-shell">
+          <div class="video-top"><span class="record-dot" aria-hidden="true"></span><span>RÉSUMÉ TAPE / 001</span><span>00:SHORT</span></div>
+          <div class="video-frame">
+            <iframe title="The YouTube Short that inspired OSCP+ at four" src="https://www.youtube-nocookie.com/embed/NZqyZkTRdh8" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="video-bottom"><span>DIMASWIKI / AGE FOUR</span><span class="play-glyph" aria-hidden="true">PLAY</span></div>
+        </div>
+        <div class="badge badge-bottom" aria-hidden="true"><span class="badge-icon">*</span><span>OSCP+<small>BEFORE NAP TIME</small></span></div>
+      </div>
+    </section>
+
+    <section class="mission-strip" aria-label="Mission summary">
+      <span class="strip-label">YOUR ASSIGNMENT</span>
+      <p>Draft a practice badge. Stage two canvas fragments. Earn the review stamp. Leave with the sealed export.</p>
+      <span class="strip-index">01 / 03</span>
+    </section>
+
+    <section class="lab-section" id="lab" aria-labelledby="lab-title">
+      <div class="section-heading">
+        <div><p class="overline">TINY HACKER ACADEMY <span aria-hidden="true">/</span> LIVE BADGE DESK</p><h2 id="lab-title">Build the résumé.</h2><p>The desk talks to the same review service as the source handout. For the next badge, a public plan and a reviewer stamp come first.</p></div>
+        <div class="lab-stamp" aria-hidden="true">REVIEW<br>STAMP<br>PENDING.</div>
+      </div>
+
+      <div class="lab-grid">
+        <section class="work-card" aria-labelledby="plan-title">
+          <div class="card-head"><span class="step">01</span><div><p class="card-kicker">BADGE REGISTRY</p><h3 id="plan-title">Sketch a badge</h3></div><span class="card-symbol" aria-hidden="true">{ }</span></div>
+          <p class="card-help">Submit a practice-badge plan for review. Keep its ID for the final export.</p>
+          <form id="plan-form">
+            <label for="plan-json">Badge plan JSON</label>
+            <textarea id="plan-json" name="plan-json" spellcheck="false" rows="9" required>{"entry":"start","nodes":[{"id":"start","kind":"route","next":"badge"},{"id":"badge","kind":"read","source":"public","caption":"Practice badge"}]}</textarea>
+            <div class="form-row"><button class="button button-primary" type="submit">Register badge plan <span aria-hidden="true">→</span></button><span class="microcopy">POST /plans</span></div>
+            <label for="plan-id">Plan ID</label>
+            <input id="plan-id" name="plan-id" type="text" autocomplete="off" placeholder="Returned after registration">
+            <div class="retouch-panel">
+              <p class="card-kicker">RÉSUMÉ POLISH</p>
+              <p class="retouch-help">Retouch a badge caption before the final print.</p>
+              <label for="retouch-node">Node ID</label>
+              <input id="retouch-node" type="text" autocomplete="off" value="badge">
+              <label for="retouch-changes">Changes JSON</label>
+              <textarea id="retouch-changes" spellcheck="false" rows="3">{"caption":"Final badge"}</textarea>
+              <button id="retouch-plan" class="button button-outline" type="button">Retouch node <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section class="work-card" aria-labelledby="review-title">
+          <div class="card-head"><span class="step">02</span><div><p class="card-kicker">REVIEWER'S DESK</p><h3 id="review-title">Earn the stamp</h3></div><span class="card-symbol" aria-hidden="true">[ ]</span></div>
+          <p class="card-help">Create a badge review, then supply two HTML canvas fragments. Each slot accepts one submission.</p>
+          <div class="form-row review-create"><button id="create-review" class="button button-secondary" type="button">Create review <span aria-hidden="true">+</span></button><span class="microcopy">POST /reviews</span></div>
+          <label for="review-id">Review ID</label>
+          <input id="review-id" type="text" autocomplete="off" placeholder="Returned after creation">
+          <label for="fragment-zero">First fragment · shown on arrival</label>
+          <textarea id="fragment-zero" spellcheck="false" rows="4" placeholder="Your first HTML fragment"></textarea>
+          <button id="send-zero" class="button button-outline" type="button">Submit first fragment <span aria-hidden="true">→</span></button>
+          <label for="fragment-one">Second fragment · shown after refresh</label>
+          <textarea id="fragment-one" spellcheck="false" rows="4" placeholder="Your second HTML fragment"></textarea>
+          <button id="send-one" class="button button-outline" type="button">Submit second fragment <span aria-hidden="true">→</span></button>
+          <div class="form-row review-launch"><button id="launch-review" class="button button-primary" type="button">Launch reviewer <span aria-hidden="true">→</span></button><a id="preview-link" class="text-link" href="#lab" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Open public preview</a></div>
+        </section>
+
+        <section class="work-card result-card" aria-labelledby="result-title">
+          <div class="card-head"><span class="step">03</span><div><p class="card-kicker">CERTIFICATE PRINTER</p><h3 id="result-title">Claim the export</h3></div><span class="card-symbol" aria-hidden="true">*</span></div>
+          <p class="card-help">Check the review stamp and observations. A valid ticket lets you print the registered badge plan.</p>
+          <div class="form-row"><button id="refresh-hits" class="button button-secondary" type="button">Refresh review</button><span id="hit-count" class="count-chip">0 observations</span></div>
+          <pre id="hits-output" class="data-window" aria-label="Reviewer observations">No observations yet.</pre>
+          <label for="ticket">Review stamp / ticket</label>
+          <input id="ticket" type="text" autocomplete="off" placeholder="Appears when a plan is approved">
+          <button id="execute-plan" class="button button-primary execute-button" type="button">Print badge export <span aria-hidden="true">→</span></button>
+          <div class="output-label">BADGE EXPORT <span>READ-ONLY</span></div>
+          <pre id="export-output" class="data-window export-window" aria-label="Export output">Printer idle. Awaiting a stamped plan.</pre>
+        </section>
+      </div>
+      <p id="status" class="status-line" role="status" aria-live="polite">Badge desk ready. Create a review or register a plan to begin.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>OSCP+ AT FOUR // TINY HACKER ACADEMY</span><span>Inspired by <a href="https://www.youtube.com/shorts/NZqyZkTRdh8" target="_blank" rel="noopener noreferrer">DimasWiki's short</a></span><span>TRYHARDS 2026</span></footer>
+</body>
+</html>
