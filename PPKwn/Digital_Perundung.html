@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ruang Aman - Digitalisasi Perundungan</title>
+<meta name="claude:search" content="Prototype aplikasi TanyaWaras, ruang aman anonim untuk korban cyberbullying. Pengguna mendapat nama samaran, bisa chat dengan pendengar sebaya atau konselor, mencatat laporan bukti, dan membaca edukasi singkat. Tampilan seperti aplikasi ponsel dengan navigasi bawah. Mirip aplikasi konseling anonim.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- SVG logo -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6C16.5 6 4 17.6 4 31.8c0 6.8 2.9 13 7.6 17.6L8 58l10.2-3.7c4.2 2 8.9 3.1 13.8 3.1 15.5 0 28-11.6 28-25.8S47.5 6 32 6z' fill='%231D5B52'/%3E%3Cpath d='M32 10c13.2 0 24 9.7 24 21.8 0 11.4-9.8 20.8-22.2 21.7' fill='none' stroke='%235FC0AE' stroke-width='2.2' stroke-linecap='round' opacity='.85'/%3E%3Cpath d='M21 41c-5.5-7-4-16.5 3-22-1.5 7 1.5 14 7 18.5-3.8 1.2-7.1 2.2-10 3.5zM43 41c5.5-7 4-16.5-3-22 1.5 7-1.5 14-7 18.5 3.8 1.2 7.1 2.2 10 3.5z' fill='%235FC0AE' opacity='.92'/%3E%3Cpath d='M34.8 17.5a9.2 9.2 0 1 0 7.7 13.9 7.4 7.4 0 1 1-7.7-13.9z' fill='%23F4B73F'/%3E%3Cpath d='M39.5 19.2l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1z' fill='%23F4B73F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#EAF1EE;
+  --page-bg:#DCE7E2;
+  --surface:rgba(255,255,255,0.78);
+  --surface-strong:rgba(255,255,255,0.88);
+  --ink:#17302C;
+  --muted:#526B64;
+  --pine:#1D5B52;
+  --teal:#5FC0AE;
+  --on-pine:#FFFFFF;
+  --sun:#F4B73F;
+  --on-sun:#2B2008;
+  --alert:#B84A42;
+  --alert-hover:#A33E37;
+  --line:rgba(29,91,82,0.14);
+  --me:#1D5B52;
+  --on-me:#FFFFFF;
+  --shadow:0 24px 60px rgba(23,48,44,0.16), 0 4px 16px rgba(23,48,44,0.06);
+  /*Light Mode (Pagi Berkabut) */
+  --app-bg-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 860' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23DCE9E4'/%3E%3Cstop offset='38%25' stop-color='%23EAF1EE'/%3E%3Cstop offset='72%25' stop-color='%23E3EFEA'/%3E%3Cstop offset='100%25' stop-color='%23CFE0D9'/%3E%3C/linearGradient%3E%3CradialGradient id='sunGlow' cx='80%25' cy='14%25' r='44%25'%3E%3Cstop offset='0%25' stop-color='%23F4B73F' stop-opacity='0.34'/%3E%3Cstop offset='42%25' stop-color='%23F4B73F' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%23EAF1EE' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='fog' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0'/%3E%3Cstop offset='60%25' stop-color='%23F3F8F6' stop-opacity='0.52'/%3E%3Cstop offset='100%25' stop-color='%23EAF1EE' stop-opacity='0.88'/%3E%3C/linearGradient%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.03'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/defs%3E%3Crect width='430' height='860' fill='url(%23sky)'/%3E%3Crect width='430' height='860' fill='url(%23sunGlow)'/%3E%3Ccircle cx='344' cy='118' r='42' fill='%23F4B73F' opacity='0.16'/%3E%3Cpath d='M-20 148c48-24 102-18 144 4 30 16 74 14 114-2 26-10 64-10 98 4 28 11 58 8 76-4v48H-20z' fill='%23FFFFFF' opacity='0.34'/%3E%3Cpath d='M-30 220c64-18 134-8 188 12 42 15 96 10 144-10 42-18 96-14 158 6v36H-30z' fill='%23FFFFFF' opacity='0.24'/%3E%3Cpath d='M0 648Q92 590 194 632T430 612V860H0Z' fill='%23BCD2CA' opacity='0.48'/%3E%3Cpath d='M0 704Q110 652 225 692T430 670V860H0Z' fill='%238AB0A5' opacity='0.42'/%3E%3Cpath d='M0 756Q128 708 260 742T430 726V860H0Z' fill='%234A7E73' opacity='0.38'/%3E%3Cg fill='%231D5B52' opacity='0.28'%3E%3Cpolygon points='28,742 36,704 44,742'/%3E%3Cpolygon points='46,748 56,698 66,748'/%3E%3Cpolygon points='66,752 73,718 80,752'/%3E%3Cpolygon points='346,734 355,694 364,734'/%3E%3Cpolygon points='366,738 378,684 390,738'/%3E%3Cpolygon points='392,742 401,706 410,742'/%3E%3C/g%3E%3Crect y='620' width='430' height='240' fill='url(%23fog)'/%3E%3Cpath d='M-20 796Q110 770 230 792T450 778V860H-20Z' fill='%23EAF1EE' opacity='0.52'/%3E%3Crect width='430' height='860' filter='url(%23grain)' opacity='0.65'/%3E%3C/svg%3E");
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1917;
+    --page-bg:#07100F;
+    --surface:rgba(22,38,42,0.78);
+    --surface-strong:rgba(22,38,42,0.90);
+    --ink:#E6F0ED;
+    --muted:#9DB3AD;
+    --pine:#5FC0AE;
+    --teal:#5FC0AE;
+    --on-pine:#0B1715;
+    --sun:#F4B73F;
+    --on-sun:#2B2008;
+    --alert:#E0786E;
+    --alert-hover:#D1685E;
+    --line:rgba(95,192,174,0.18);
+    --me:#2C7F72;
+    --on-me:#FFFFFF;
+    --shadow:0 28px 70px rgba(0,0,0,0.55), 0 4px 18px rgba(0,0,0,0.3);
+    /* Layered SVG atmospheric twilight sanctuary — Dark Mode (Senja Tenang) */
+    --app-bg-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 860' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230D1917'/%3E%3Cstop offset='45%25' stop-color='%23122421'/%3E%3Cstop offset='100%25' stop-color='%23142725'/%3E%3C/linearGradient%3E%3CradialGradient id='moonGlow' cx='80%25' cy='14%25' r='42%25'%3E%3Cstop offset='0%25' stop-color='%23F4B73F' stop-opacity='0.28'/%3E%3Cstop offset='45%25' stop-color='%23F4B73F' stop-opacity='0.09'/%3E%3Cstop offset='100%25' stop-color='%23122421' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='fog' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23142725' stop-opacity='0'/%3E%3Cstop offset='100%25' stop-color='%230D1917' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='430' height='860' fill='url(%23sky)'/%3E%3Crect width='430' height='860' fill='url(%23moonGlow)'/%3E%3Cg fill='%23F9E4B0' opacity='0.55'%3E%3Ccircle cx='54' cy='96' r='1.3'/%3E%3Ccircle cx='122' cy='62' r='1'/%3E%3Ccircle cx='196' cy='112' r='1.5' opacity='0.7'/%3E%3Ccircle cx='258' cy='72' r='1.1'/%3E%3Ccircle cx='88' cy='178' r='1.1' opacity='0.45'/%3E%3Ccircle cx='286' cy='168' r='1.2' opacity='0.5'/%3E%3Ccircle cx='392' cy='210' r='1.3' opacity='0.6'/%3E%3Ccircle cx='42' cy='256' r='1' opacity='0.35'/%3E%3C/g%3E%3Cpath d='M350 96a22 22 0 1 0 18 33 18 18 0 1 1-18-33z' fill='%23F4B73F' opacity='0.52'/%3E%3Cpath d='M0 644Q96 588 202 630T430 606V860H0Z' fill='%231B3B36' opacity='0.55'/%3E%3Cpath d='M0 704Q112 652 228 692T430 668V860H0Z' fill='%2315302C' opacity='0.72'/%3E%3Cpath d='M0 756Q130 708 262 742T430 726V860H0Z' fill='%230F2421' opacity='0.88'/%3E%3Cg fill='%230B1A18' opacity='0.8'%3E%3Cpolygon points='28,742 36,704 44,742'/%3E%3Cpolygon points='46,748 56,698 66,748'/%3E%3Cpolygon points='66,752 73,718 80,752'/%3E%3Cpolygon points='346,734 355,694 364,734'/%3E%3Cpolygon points='366,738 378,684 390,738'/%3E%3Cpolygon points='392,742 401,706 410,742'/%3E%3C/g%3E%3Crect y='640' width='430' height='220' fill='url(%23fog)'/%3E%3C/svg%3E");
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1917;
+  --page-bg:#07100F;
+  --surface:rgba(22,38,42,0.78);
+  --surface-strong:rgba(22,38,42,0.90);
+  --ink:#E6F0ED;
+  --muted:#9DB3AD;
+  --pine:#5FC0AE;
+  --teal:#5FC0AE;
+  --on-pine:#0B1715;
+  --sun:#F4B73F;
+  --on-sun:#2B2008;
+  --alert:#E0786E;
+  --alert-hover:#D1685E;
+  --line:rgba(95,192,174,0.18);
+  --me:#2C7F72;
+  --on-me:#FFFFFF;
+  --shadow:0 28px 70px rgba(0,0,0,0.55), 0 4px 18px rgba(0,0,0,0.3);
+  --app-bg-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 860' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230D1917'/%3E%3Cstop offset='45%25' stop-color='%23122421'/%3E%3Cstop offset='100%25' stop-color='%23142725'/%3E%3C/linearGradient%3E%3CradialGradient id='moonGlow' cx='80%25' cy='14%25' r='42%25'%3E%3Cstop offset='0%25' stop-color='%23F4B73F' stop-opacity='0.28'/%3E%3Cstop offset='45%25' stop-color='%23F4B73F' stop-opacity='0.09'/%3E%3Cstop offset='100%25' stop-color='%23122421' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='fog' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23142725' stop-opacity='0'/%3E%3Cstop offset='100%25' stop-color='%230D1917' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='430' height='860' fill='url(%23sky)'/%3E%3Crect width='430' height='860' fill='url(%23moonGlow)'/%3E%3Cg fill='%23F9E4B0' opacity='0.55'%3E%3Ccircle cx='54' cy='96' r='1.3'/%3E%3Ccircle cx='122' cy='62' r='1'/%3E%3Ccircle cx='196' cy='112' r='1.5' opacity='0.7'/%3E%3Ccircle cx='258' cy='72' r='1.1'/%3E%3Ccircle cx='88' cy='178' r='1.1' opacity='0.45'/%3E%3Ccircle cx='286' cy='168' r='1.2' opacity='0.5'/%3E%3Ccircle cx='392' cy='210' r='1.3' opacity='0.6'/%3E%3Ccircle cx='42' cy='256' r='1' opacity='0.35'/%3E%3C/g%3E%3Cpath d='M350 96a22 22 0 1 0 18 33 18 18 0 1 1-18-33z' fill='%23F4B73F' opacity='0.52'/%3E%3Cpath d='M0 644Q96 588 202 630T430 606V860H0Z' fill='%231B3B36' opacity='0.55'/%3E%3Cpath d='M0 704Q112 652 228 692T430 668V860H0Z' fill='%2315302C' opacity='0.72'/%3E%3Cpath d='M0 756Q130 708 262 742T430 726V860H0Z' fill='%230F2421' opacity='0.88'/%3E%3Cg fill='%230B1A18' opacity='0.8'%3E%3Cpolygon points='28,742 36,704 44,742'/%3E%3Cpolygon points='46,748 56,698 66,748'/%3E%3Cpolygon points='66,752 73,718 80,752'/%3E%3Cpolygon points='346,734 355,694 364,734'/%3E%3Cpolygon points='366,738 378,684 390,738'/%3E%3Cpolygon points='392,742 401,706 410,742'/%3E%3C/g%3E%3Crect y='640' width='430' height='220' fill='url(%23fog)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{
+  margin:0;
+  height:100%;
+  background:var(--page-bg);
+  color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15.5px;
+  line-height:1.6;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:background .3s ease, color .3s ease;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.app{
+  width:100%;
+  max-width:430px;
+  height:100%;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  background-color:var(--bg);
+  background-image:var(--app-bg-image);
+  /*Background*/
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  position:relative;
+  transition:background-color .3s ease;
+}
+@media (min-width:600px){
+  .app{
+    height:min(860px,calc(100% - 32px));
+    margin:auto;
+    border:1px solid var(--line);
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  z-index:5;
+}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brand-logo{width:36px;height:36px;flex-shrink:0;display:block;filter:drop-shadow(0 2px 6px rgba(29,91,82,0.18))}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand{
+  font-family:"Lora",Georgia,serif;
+  font-weight:700;
+  font-size:1.22rem;
+  letter-spacing:-0.015em;
+  color:var(--ink);
+}
+.brand-sub{
+  font-family:"Lora",Georgia,serif;
+  font-style:italic;
+  font-size:.7rem;
+  color:var(--muted);
+  letter-spacing:.02em;
+  margin-top:2px;
+}
+.header-actions{display:flex;align-items:center;gap:8px}
+.theme-btn{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--surface-strong);
+  color:var(--pine);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  transition:transform .2s ease, background .2s ease;
+}
+.theme-btn:hover{transform:scale(1.06)}
+.sos{
+  background:var(--alert);
+  color:#fff;
+  border:0;
+  border-radius:999px;
+  padding:7px 14px;
+  font-weight:700;
+  font-size:.86rem;
+  letter-spacing:.01em;
+  box-shadow:0 4px 12px rgba(184,74,66,0.22);
+  transition:background .2s ease, transform .15s ease;
+}
+.sos:hover{background:var(--alert-hover)}
+.sos:active{transform:scale(.97)}
+main{overflow-y:auto;padding:18px;position:relative;z-index:2}
+section[hidden]{display:none}
+h1,h2,h3{
+  font-family:"Lora",Georgia,serif;
+  margin:0;
+  line-height:1.28;
+  letter-spacing:-0.01em;
+}
+h2{font-size:1.38rem;font-weight:600;margin-bottom:6px}
+h3{font-size:1.06rem;font-weight:600}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:.9rem;line-height:1.55}
+.id-card{
+  background:linear-gradient(135deg, #1D5B52 0%, #226B60 65%, #2B7E71 100%);
+  color:#FFFFFF;
+  border-radius:22px;
+  padding:22px 20px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 12px 28px rgba(29,91,82,0.2);
+}
+:root[data-theme="dark"] .id-card{
+  background:linear-gradient(135deg, #18443E 0%, #1F574F 65%, #286B61 100%);
+  box-shadow:0 12px 28px rgba(0,0,0,0.35);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .id-card{
+    background:linear-gradient(135deg, #18443E 0%, #1F574F 65%, #286B61 100%);
+    box-shadow:0 12px 28px rgba(0,0,0,0.35);
+  }
+}
+.id-card::before{
+  content:"";
+  position:absolute;
+  right:-36px;
+  top:-36px;
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(244,183,63,0.42) 0%, rgba(244,183,63,0.12) 48%, rgba(244,183,63,0) 75%);
+  pointer-events:none;
+}
+.id-card-emblem{
+  position:absolute;
+  right:8px;
+  bottom:-10px;
+  width:118px;
+  height:118px;
+  opacity:.18;
+  pointer-events:none;
+}
+.id-card>*{position:relative;z-index:1}
+.id-card .who{
+  font-family:"Lora",Georgia,serif;
+  font-style:italic;
+  font-size:2.05rem;
+  font-weight:600;
+  letter-spacing:-.015em;
+  margin:4px 0 6px;
+  max-width:78%;
+  line-height:1.15;
+}
+.id-card p{max-width:76%}
+.id-card button{
+  margin-top:12px;
+  background:rgba(255,255,255,0.12);
+  border:1.5px solid rgba(255,255,255,0.68);
+  color:#FFFFFF;
+  border-radius:999px;
+  padding:6px 14px;
+  font-weight:600;
+  font-size:.86rem;
+  transition:background .2s ease;
+}
+.id-card button:hover{background:rgba(255,255,255,0.22)}
+.box{
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  margin-top:16px;
+  box-shadow:0 4px 16px rgba(23,48,44,0.04);
+}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.moods button{
+  background:rgba(234,241,238,0.65);
+  border:1.5px solid transparent;
+  border-radius:12px;
+  padding:8px 2px;
+  font-size:.76rem;
+  font-weight:500;
+  transition:border-color .2s ease, background .2s ease, transform .15s ease;
+}
+:root[data-theme="dark"] .moods button{background:rgba(13,25,23,0.55)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .moods button{background:rgba(13,25,23,0.55)}
+}
+.moods button span{display:block;font-size:1.45rem;margin-bottom:2px}
+.moods button[aria-pressed="true"]{border-color:var(--pine);background:var(--surface-strong);transform:translateY(-1px)}
+#moodMsg{
+  font-family:"Lora",Georgia,serif;
+  font-style:italic;
+  font-size:.93rem;
+  color:var(--pine);
+}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tile{
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  text-align:left;
+  box-shadow:0 4px 14px rgba(23,48,44,0.04);
+  transition:transform .15s ease, border-color .2s ease;
+}
+.tile:hover{transform:translateY(-1px);border-color:var(--pine)}
+.tile b{display:block;font-size:.95rem;margin-bottom:2px;color:var(--ink)}
+.rooms{display:grid;gap:10px;margin-top:12px}
+.room{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  text-align:left;
+  width:100%;
+  transition:transform .15s ease, border-color .2s ease;
+}
+.room:hover{transform:translateY(-1px);border-color:var(--pine)}
+.tag{
+  font-size:.76rem;
+  font-weight:600;
+  color:var(--pine);
+  background:rgba(29,91,82,0.09);
+  border-radius:999px;
+  padding:3px 10px;
+  white-space:nowrap;
+}
+.chat{display:flex;flex-direction:column;height:100%;min-height:420px}
+.chat-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  border-radius:50%;
+  width:38px;
+  height:38px;
+  font-size:1.3rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.msg{
+  max-width:82%;
+  padding:10px 14px;
+  border-radius:18px;
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  font-size:.93rem;
+  line-height:1.55;
+}
+.msg.me{
+  align-self:flex-end;
+  background:var(--me);
+  color:var(--on-me);
+  border-color:transparent;
+  border-bottom-right-radius:6px;
+}
+.msg.them{align-self:flex-start;border-bottom-left-radius:6px}
+.msg small{display:block;opacity:.72;font-size:.72rem;font-weight:600;margin-bottom:2px}
+.sys{
+  align-self:center;
+  font-family:"Lora",Georgia,serif;
+  font-style:italic;
+  font-size:.82rem;
+  color:var(--muted);
+  text-align:center;
+  padding:4px 12px;
+}
+.composer{display:flex;gap:8px;margin-top:10px}
+.composer input{
+  flex:1;
+  border:1px solid var(--line);
+  background:var(--surface-strong);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:999px;
+  padding:10px 16px;
+  font-size:.93rem;
+}
+.btn{
+  background:var(--pine);
+  color:var(--on-pine);
+  border:0;
+  border-radius:999px;
+  padding:10px 20px;
+  font-weight:700;
+  font-size:.92rem;
+  transition:opacity .2s ease, transform .15s ease;
+}
+.btn:active{transform:scale(.98)}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+select,textarea,input[type=file]{
+  width:100%;
+  border:1px solid var(--line);
+  background:rgba(234,241,238,0.65);
+  border-radius:12px;
+  padding:10px;
+  font-size:.92rem;
+}
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] input[type=file]{background:rgba(13,25,23,0.6)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) select,
+  :root:not([data-theme="light"]) textarea,
+  :root:not([data-theme="light"]) input[type=file]{background:rgba(13,25,23,0.6)}
+}
+textarea{min-height:90px;resize:vertical}
+.rep{
+  border-left:4px solid var(--sun);
+  padding:10px 14px;
+  margin-top:10px;
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:0 14px 14px 0;
+  font-size:.9rem;
+}
+ol{padding-left:20px;margin:8px 0 0}
+ol li{margin-bottom:4px}
+details{
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px 15px;
+  margin-top:10px;
+}
+summary{
+  font-family:"Lora",Georgia,serif;
+  font-weight:600;
+  font-size:1rem;
+  cursor:pointer;
+  color:var(--ink);
+}
+details p{margin:8px 0 0;font-size:.92rem;color:var(--muted)}
+nav{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  background:var(--surface);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  z-index:5;
+}
+nav button{
+  background:none;
+  border:0;
+  padding:10px 0 11px;
+  font-size:.74rem;
+  font-weight:500;
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  transition:color .2s ease;
+}
+nav button svg{width:21px;height:21px;stroke-width:1.6}
+nav button[aria-current="page"]{color:var(--pine);font-weight:700}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(13,25,23,.58);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:20;
+}
+.modal[hidden]{display:none}
+.sheet{
+  background:var(--surface-strong);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:24px 22px;
+  max-width:380px;
+  width:100%;
+  box-shadow:0 24px 50px rgba(0,0,0,0.22);
+}
+.sheet-logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sheet a{
+  display:block;
+  background:var(--alert);
+  color:#fff;
+  text-decoration:none;
+  text-align:center;
+  border-radius:14px;
+  padding:12px;
+  font-weight:700;
+  font-size:.93rem;
+  margin:14px 0 10px;
+  box-shadow:0 6px 16px rgba(184,74,66,0.22);
+}
+.ghost{
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px;
+  width:100%;
+  font-weight:600;
+}
+.foot{font-size:.77rem;color:var(--muted);text-align:center;margin-top:18px;font-family:"Lora",Georgia,serif;font-style:italic}
+@media (prefers-reduced-motion:no-preference){
+  .msg{animation:in .28s cubic-bezier(.2,.8,.2,1)}
+  section:not([hidden]){animation:fadeView .32s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  @keyframes fadeView{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand-wrap">
+      <!-- logo -->
+      <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 6C16.5 6 4 17.6 4 31.8c0 6.8 2.9 13 7.6 17.6L8 58l10.2-3.7c4.2 2 8.9 3.1 13.8 3.1 15.5 0 28-11.6 28-25.8S47.5 6 32 6z" fill="#1D5B52"/>
+        <path d="M32 10.5c13 0 23.5 9.5 23.5 21.3 0 11.1-9.5 20.3-21.6 21.2" stroke="#5FC0AE" stroke-width="2" stroke-linecap="round" opacity="0.88"/>
+        <path d="M21 41.2c-5.4-7-4-16.4 3-22-1.5 7 1.5 14 7 18.5-3.8 1.2-7.1 2.2-10 3.5z" fill="#5FC0AE" opacity="0.92"/>
+        <path d="M43 41.2c5.4-7 4-16.4-3-22 1.5 7-1.5 14-7 18.5 3.8 1.2 7.1 2.2 10 3.5z" fill="#5FC0AE" opacity="0.92"/>
+        <path d="M34.8 17.5a9.2 9.2 0 1 0 7.7 13.9 7.4 7.4 0 1 1-7.7-13.9z" fill="#F4B73F"/>
+        <path d="M39.5 19.2l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1z" fill="#F4B73F"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand">RuangAman</span>
+        <span class="brand-sub">ruang tenang anonim</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Ganti mode tampilan" title="Mode Pagi / Senja">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button class="sos" id="sos">Butuh bantuan</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- BERANDA -->
+    <section id="v-home">
+      <div class="id-card">
+        <p style="margin:0;font-size:.88rem;opacity:.92">Nama samaran kamu adalah</p>
+        <div class="who" id="alias">Bintang Biru</div>
+        <p style="font-size:.88rem;margin:0;opacity:.9">Nama, email, dan nomor HP-mu tidak tercatat di sini.</p>
+        <button id="newAlias">Ganti nama samaran</button>
+      </div>
+
+      <div class="box">
+        <h3>Bagaimana kabarmu hari ini?</h3>
+        <div class="moods" id="moods"></div>
+        <p class="muted" id="moodMsg" style="margin:10px 0 0" aria-live="polite"></p>
+      </div>
+
+      <div class="tiles">
+        <button class="tile" data-go="chat"><b>Chat Anonim</b><span class="muted">Ada yang selalu siap mendengarkanmu</span></button>
+        <button class="tile" data-go="lapor"><b>Catat kejadian</b><span class="muted">Simpan bukti dengan aman</span></button>
+        <button class="tile" data-go="belajar"><b>Kenali hak kamu</b><span class="muted">Edukasi dan dasar hukum</span></button>
+        <button class="tile" id="tileSos"><b>Kontak darurat</b><span class="muted">Bantuan cepat</span></button>
+      </div>
+      <p class="foot">Prototype Ruang Aman. Data kamu hanya tersimpan di halaman ini.</p>
+    </section>
+
+    <!-- CHAT -->
+    <section id="v-chat" hidden>
+      <div id="roomList">
+        <h2>Ruang untuk cerita</h2>
+        <p class="muted">Pilih ruangmu. Kamu akan selalu tampil dengan nama samaran.</p>
+        <div class="rooms" id="rooms"></div>
+        <p class="foot">Balasan di prototype ini adalah simulasi, bukan orang sungguhan.</p>
+      </div>
+      <div class="chat" id="chatBox" hidden>
+        <div class="chat-top">
+          <button class="back" id="back" aria-label="Kembali ke daftar ruang">‹</button>
+          <div><h3 id="roomName"></h3><div class="muted" id="roomDesc"></div></div>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="composer">
+          <input id="text" type="text" placeholder="Tulis pesan…" autocomplete="off" aria-label="Pesan">
+          <button class="btn" id="send">Kirim</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAPOR -->
+    <section id="v-lapor" hidden>
+      <h2>Catat kejadian</h2>
+      <p class="muted">Catatan ini privat dan bisa kamu pakai saat melapor ke platform atau pihak berwenang.</p>
+      <div class="box" style="margin-top:8px">
+        <label for="plat">Tempat kejadian</label>
+        <select id="plat"><option>Instagram</option><option>TikTok</option><option>WhatsApp / grup chat</option><option>X</option><option>Game online</option><option>Youtube</option><option>Threads</option><option>Facebook</option><option>Lainnya</option></select>
+        <label for="jenis">Bentuk pembulian yang dialami</label>
+        <select id="jenis"><option>Hinaan atau ejekan</option><option>Ancaman</option><option>Komentar negatif</option><option>Penyebaran foto pribadi tanpa izin</option><option>Dikasari Secara Fisik</option></select>
+        <label for="isi">Ceritakan singkat</label>
+        <textarea id="isi" placeholder="Apa yang terjadi, kapan, dan siapa akunnya (jika tahu)"></textarea>
+        <label for="bukti">Bukti (jpg, png)</label>
+        <input id="bukti" type="file" accept="image/*">
+        <button class="btn" id="simpan" style="margin-top:14px;width:100%">Simpan bukti</button>
+        <p class="muted" id="lapMsg" aria-live="polite" style="margin:8px 0 0"></p>
+      </div>
+      <div id="reports"></div>
+      <div class="box">
+        <h3>Langkah yang bisa kamu ambil</h3>
+        <ol class="muted">
+          <li>Jangan balas pelaku. Simpan screenshot lengkap dengan tanggal dan nama akun.</li>
+          <li>Blokir akun dan laporkan lewat fitur lapor di platform.</li>
+          <li>Ceritakan ke orang yang kamu percaya seperti teman, keluarga, atau dosen wali.</li>
+          <li>Untuk ancaman serius, laporkan ke pihak berwenang.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BELAJAR -->
+    <section id="v-belajar" hidden>
+      <h2>Kenali haknya</h2>
+      <p class="muted">Kamu perlu mengetahui apa itu Cyberbullying, ancaman nya dan pasal yang sesuai jika kamu mendapatkan sebuah perundungan secara langsung maupun berbasis digital.</p>
+      <details><summary>Apa itu cyberbullying?</summary><p>Perundungan lewat media digital maupun secara langsung berupa hinaan, ancaman, penyebaran foto atau data pribadi, dan macam bentuk lainnya. Dampaknya nyata, dan bukan salah korban.</p></details>
+      <details><summary>Tanda-tanda kamu perlu bantuan</summary><p>Sulit tidur, takut membuka ponsel, menarik diri dari teman, atau merasa tidak berharga. Semua itu layak dibicarakan dengan orang lain.</p></details>
+      <details><summary>Dasar hukum yang melindungi</summary><p>UU ITE (UU No. 1 Tahun 2024) mengatur penghinaan, pengancaman, dan penyebaran konten merugikan di ruang digital. UUD 1945 Pasal 28G ayat (1) menjamin hak setiap warga atas perlindungan diri pribadi dan rasa aman.</p></details>
+      <details><summary>Kaitannya dengan Pancasila</summary><p>Sila ke-2, kemanusiaan yang adil dan beradab, berarti menghormati martabat orang lain, di dunia nyata maupun di dunia maya. Sila ke-5 menuntut keadilan bagi seluruh rakyat, termasuk rasa aman saat bermedia digital.</p></details>
+      <details><summary>Kalau temanmu jadi korban</summary><p>Dengarkan tanpa menghakimi, bantu menyimpan bukti, dan temani melapor. Jangan ikut menyebarkan konten perundungan.</p></details>
+    </section>
+  </main>
+
+  <nav aria-label="Menu utama">
+    <button data-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/></svg>
+      Beranda
+    </button>
+    <button data-tab="chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Chat
+    </button>
+    <button data-tab="lapor">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      Brankas bukti
+    </button>
+    <button data-tab="belajar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Pembelajaran
+    </button>
+  </nav>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <div class="sheet-logo">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 6C16.5 6 4 17.6 4 31.8c0 6.8 2.9 13 7.6 17.6L8 58l10.2-3.7c4.2 2 8.9 3.1 13.8 3.1 15.5 0 28-11.6 28-25.8S47.5 6 32 6z" fill="#1D5B52"/>
+        <path d="M21 41.2c-5.4-7-4-16.4 3-22-1.5 7 1.5 14 7 18.5-3.8 1.2-7.1 2.2-10 3.5zM43 41.2c5.4-7 4-16.4-3-22 1.5 7-1.5 14-7 18.5 3.8 1.2 7.1 2.2 10 3.5z" fill="#5FC0AE" opacity="0.92"/>
+        <path d="M34.8 17.5a9.2 9.2 0 1 0 7.7 13.9 7.4 7.4 0 1 1-7.7-13.9z" fill="#F4B73F"/>
+      </svg>
+      <h2 id="mt" style="margin:0">Kamu tidak sendirian</h2>
+    </div>
+    <p class="muted">Jika kamu merasa tidak aman atau ingin menyakiti diri sendiri, hubungi bantuan sekarang.</p>
+    <a href="tel:119">Hubungi 119 (pilih layanan kesehatan jiwa)</a>
+    <p class="muted">Untuk ancaman atau bahaya langsung, hubungi polisi atau orang terdekat.</p>
+    <button class="ghost" id="closeModal">Tutup</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+  // Theme Toggle (Pagi Berkabut / Senja Tenang)
+  var themeToggle=$("#themeToggle"),themeIcon=$("#themeIcon");
+  function syncThemeIcon(){
+    var isDark=document.documentElement.getAttribute("data-theme")==="dark"||
+      (!document.documentElement.getAttribute("data-theme")&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches);
+    if(isDark){
+      themeIcon.innerHTML='<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+    }else{
+      themeIcon.innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+  }
+  themeToggle.onclick=function(){
+    var curTheme=document.documentElement.getAttribute("data-theme");
+    var prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches;
+    var next=(curTheme==="dark"||(!curTheme&&prefersDark))?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    syncThemeIcon();
+  };
+  syncThemeIcon();
+
+  // Tab
+  function go(tab){
+    ["home","chat","lapor","belajar"].forEach(function(t){$("#v-"+t).hidden=(t!==tab)});
+    $$("nav button").forEach(function(b){if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+    $("#main").scrollTop=0;
+  }
+  $$("nav button").forEach(function(b){b.onclick=function(){go(b.dataset.tab)}});
+  $$("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+
+  // Darurat
+  function sos(open){$("#modal").hidden=!open}
+  $("#sos").onclick=$("#tileSos").onclick=function(){sos(true)};
+  $("#closeModal").onclick=function(){sos(false)};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")sos(false)});
+
+  // Nama samaran
+  var adj=["Bintang","Embun","Senja","Awan","Pelangi","Cahaya","Laut","Daun"],col=["Biru","Hijau","Jingga","Perak","Ungu","Emas","Teduh","Tenang"];
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  var alias=pick(adj)+" "+pick(col);
+  function setAlias(){$("#alias").textContent=alias}
+  $("#newAlias").onclick=function(){alias=pick(adj)+" "+pick(col);setAlias()};
+  setAlias();
+
+  // Mood
+  var moods=[["😣","Berat","Terima kasih sudah jujur. Hari yang berat boleh dibicarakan, coba buka ruang Chat."],["😢","Sedih","Perasaanmu valid. Kamu tidak harus menghadapinya sendirian."],["😐","Biasa","Oke. Kalau ada yang mengganjal, ruang ini selalu terbuka."],["🙂","Baik","Senang mendengarnya. Jaga dirimu ya."],["😌","Lega","Bagus. Semoga hari-harimu terus terasa lebih ringan."]];
+  moods.forEach(function(m){
+    var b=document.createElement("button");b.setAttribute("aria-pressed","false");
+    b.innerHTML="<span>"+m[0]+"</span>"+m[1];
+    b.onclick=function(){$$("#moods button").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");$("#moodMsg").textContent=m[2]};
+    $("#moods").appendChild(b);
+  });
+
+  // Chat
+  var rooms=[
+    {id:"sebaya",n:"Pendengar Sebaya",d:"Teman yang pernah mengalami hal yang sama dan siap mendengar kan ceritamu",t:"12 online",r:["Aku dengar kamu. Itu pasti melelahkan.","Terima kasih sudah cerita. Kejadian itu bukan salahmu.","Kalau mau, ceritakan lebih banyak. Aku di sini."]},
+    {id:"pakar",n:"Konsultasi",d:"Konselor kampus, yang siap membantumu dan membalas pesanmu 1x24 Jam.",t:"Konselor",r:["Terima kasih sudah bertanya. Konselor kami akan menjawab dalam 24 jam.","Sambil menunggu, kamu bisa menyimpan bukti di menu Catatan."]},
+    {id:"grup",n:"Grup Dukungan",d:"Ruang kecil, yang di berikan kepada para korban cyberbullying",t:"5 anggota",r:["Aku juga pernah mengalami hal serupa. Kamu kuat sudah bertahan.","Peluk jauh buat kamu. Pelan-pelan saja ya."]}
+  ];
+  var cur=null,logs={},bad=/(bodoh|tolol|goblok|anjing|bangsat|sialan)/gi;
+  rooms.forEach(function(r){
+    var b=document.createElement("button");b.className="room";
+    b.innerHTML="<span><b>"+r.n+"</b><br><span class='muted'>"+r.d+"</span></span><span class='tag'>"+r.t+"</span>";
+    b.onclick=function(){openRoom(r)};
+    $("#rooms").appendChild(b);
+  });
+  function addMsg(room,cls,who,txt){
+    (logs[room.id]=logs[room.id]||[]).push({c:cls,w:who,t:txt});
+    if(cur&&cur.id===room.id)draw(cls,who,txt);
+  }
+  function draw(cls,who,txt){
+    var d=document.createElement("div");
+    if(cls==="sys"){d.className="sys";d.textContent=txt}
+    else{d.className="msg "+cls;var s=document.createElement("small");s.textContent=who;var p=document.createElement("span");p.textContent=txt;d.appendChild(s);d.appendChild(p)}
+    $("#log").appendChild(d);$("#log").scrollTop=$("#log").scrollHeight;
+  }
+  function openRoom(r){
+    cur=r;$("#roomList").hidden=true;$("#chatBox").hidden=false;
+    $("#roomName").textContent=r.n;$("#roomDesc").textContent=r.d;$("#log").innerHTML="";
+    if(!logs[r.id])logs[r.id]=[{c:"sys",w:"",t:"Percakapan anonim. Identitasmu tidak dibagikan, dan kata kasar otomatis disamarkan."}];
+    logs[r.id].forEach(function(m){draw(m.c,m.w,m.t)});
+    $("#text").focus();
+  }
+  $("#back").onclick=function(){cur=null;$("#chatBox").hidden=true;$("#roomList").hidden=false};
+  function send(){
+    var v=$("#text").value.trim();if(!v||!cur)return;
+    var room=cur;v=v.replace(bad,"***");$("#text").value="";
+    addMsg(room,"me",alias,v);
+    setTimeout(function(){addMsg(room,"them",room.id==="pakar"?"Konselor":"Pendengar",pick(room.r))},1100);
+  }
+  $("#send").onclick=send;
+  $("#text").addEventListener("keydown",function(e){if(e.key==="Enter")send()});
+
+  // Catatan
+  var reps=[];
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+  $("#simpan").onclick=function(){
+    var isi=$("#isi").value.trim();
+    if(!isi){$("#lapMsg").textContent="Isi ceritanya dulu, cukup satu atau dua kalimat.";return}
+    var f=$("#bukti").files[0];
+    reps.unshift({id:"TW-"+String(reps.length+1).padStart(3,"0"),p:$("#plat").value,j:$("#jenis").value,i:isi,b:f?f.name:"tanpa bukti",d:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})});
+    $("#isi").value="";$("#bukti").value="";$("#lapMsg").textContent="Catatan tersimpan.";render();
+  };
+  function render(){
+    $("#reports").innerHTML=reps.length?"<h3 style='margin-top:18px'>Catatanmu</h3>"+reps.map(function(r){return "<div class='rep'><b>"+r.id+"</b> · "+esc(r.p)+" · "+esc(r.j)+"<br><span class='muted'>"+r.d+" · "+esc(r.b)+"</span><br>"+esc(r.i)+"</div>"}).join(""):"";
+  }
+})();
+</script>
+</body>
+</html>
